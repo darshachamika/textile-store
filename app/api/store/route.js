@@ -1,3 +1,4 @@
+import {parseChart,supportsChart} from '../../../lib/size-chart.mjs'
 import {parseProfile} from '../../../lib/size-profile.mjs'
 import {cookies} from 'next/headers'
 import {database} from '../../../lib/db.mjs'
@@ -108,6 +109,20 @@ export async function POST(req){
   return ok({orders:await orders.find({demo:true},{projection:{_id:0,reference:1,status:1,lines:1}}).sort({createdAt:-1}).limit(100).toArray(),
     tickets:await tickets.find({},{projection:{_id:0}}).sort({createdAt:-1}).limit(100).toArray(),
     inventory:await inventory.find({},{projection:{_id:0,sku:1,size:1,version:1,available:1}}).limit(500).toArray()})
+ }
+ if(action==='saveSizeChart'){
+  const sku=field('sku')
+  const original=catalog.find(p=>p.sku===sku)
+  if(!supportsChart(original))return fail('Choose an adult dress.')
+  const products=db.collection('products')
+  const product=await products.findOne({sku},{projection:{sizes:1}})
+  const chart=parseChart(b.chart,product?.sizes??original.sizes)
+  if(!chart&&b.chart!==null)return fail('Complete all measurements for each available size.')
+  await products.updateOne({sku},{
+   $set:{sizeChart:chart,updatedAt:new Date(),updatedBy:user.id},
+   $setOnInsert:original
+  },{upsert:true})
+  return ok({chart})
  }
  if(action==='editProduct'){
   const sku=field('sku'),name=field('name'),priceMinor=Math.round(Number(field('price'))*100)
