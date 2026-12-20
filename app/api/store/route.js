@@ -6,10 +6,10 @@ import {database} from '../../../lib/db.mjs'
 import {randomBytes,randomUUID,createHash,scrypt,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {catalog} from '../../../lib/merchandise.mjs'
-import {quote} from '../../../lib/quote.mjs'
+import {createOrder} from '../../../lib/orders.mjs'
 const derive=promisify(scrypt)
 const hash=s=>createHash('sha256').update(s).digest('hex')
-const ok=data=>Response.json(data)
+const ok=data=>Response.json(data,{headers:{"Cache-Control":"private, no-store"}})
 const fail=(error,status=400)=>Response.json({error},{status})
 export async function POST(req){
  if(req.headers.get('content-type')!=='application/json'||!req.headers.get('origin')||new URL(req.headers.get('origin')).host!==req.headers.get('host'))return fail('Invalid request',403)
@@ -32,6 +32,7 @@ export async function POST(req){
  }
  if(action==='logout'){await sessions.deleteOne({_id:key});jar.delete('luma_session');return ok({})}
  if(action==='login'||action==='register'){
+   if(typeof b.email!=='string'||b.email.trim().length>120)return fail('Check your email address.')
    const email=field('email').toLowerCase(),password=b.password
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||typeof password!=='string'||password.length<12||password.length>128)return fail('Enter an email and a password of 12–128 characters.')
    const limit=await db.collection('loginLimits').findOneAndUpdate({_id:hash(email+Math.floor(Date.now()/600000))},{$inc:{attempts:1},$set:{expiresAt:new Date(Date.now()+1200000)}},{upsert:true,returnDocument:'after'})
@@ -48,7 +49,7 @@ export async function POST(req){
  }
  if(action==='prepare'){
    if(!session)await issue(null,randomUUID())
-   return ok({address:user?.address||''})
+   return ok({address:user?.address||'',name:user?.name||''})
  }
  const owner=user?.id||session?.guest
  if(action==='measurements'){
@@ -74,7 +75,7 @@ export async function POST(req){
   if(!supportsChart(catalog.find(d=>d.sku===sku))||!['',...ratings].includes(b.rating))return fail('Choose a dress and valid rating.')
   const change=b.rating?{$set:{'lines.$.fitRating':b.rating,'lines.$.ratedAt':new Date()}}:
    {$unset:{'lines.$.fitRating':'','lines.$.ratedAt':''}}
-  const saved=await orders.updateOne({owner,demo:true,reference,status:'Delivered',lines:{$elemMatch:{sku,size}}},change)
+  const saved=await orders.updateOne({owner,demo:false,reference,status:'Delivered',lines:{$elemMatch:{sku,size}}},change)
   if(!saved.matchedCount)return fail('No matching delivered dress in this session.',404)
   return ok({saved:true})
  }
@@ -82,7 +83,7 @@ export async function POST(req){
   if(!owner)return ok({feedback:null})
   const sku=field('sku')
   const [feedback]=await orders.aggregate([
-   {$match:{owner,demo:true,status:'Delivered','lines.sku':sku}},
+   {$match:{owner,demo:false,status:'Delivered','lines.sku':sku}},
    {$unwind:'$lines'},
    {$match:{'lines.sku':sku,'lines.fitRating':{$in:ratings}}},
    {$sort:{'lines.ratedAt':-1}},{$limit:1},
@@ -90,25 +91,12 @@ export async function POST(req){
   ]).toArray()
   return Response.json({feedback:feedback??null},{headers:{'Cache-Control':'no-store'}})
  }
- if(action==='orders')return ok({orders:owner?await orders.find({owner,demo:true},{projection:{_id:0,owner:0}}).sort({createdAt:-1}).limit(50).toArray():[]})
+ if(action==='orders')return ok({orders:owner?await orders.find({owner,demo:false},{projection:{_id:0,owner:0}}).sort({createdAt:-1}).limit(50).toArray():[]})
  if(action==='checkout'){
-   const requestId=field('requestId')
-   if(!/^[a-f0-9-]{36}$/.test(requestId))return fail('Invalid order reference')
-   if(!owner)return fail('Refresh checkout to start your session.')
-   const buyer=owner
-   const existing=await orders.findOne({_id:hash(buyer+requestId)})
-   if(existing)return ok({reference:existing.reference})
-   const rows=await db.collection('products').find({sku:{$in:catalog.map(d=>d.sku)}}).toArray()
-   const products=catalog.map(d=>({...d,...rows.find(p=>p.sku===d.sku)}))
-   const result=quote(products,b.cart,b.zone)
-   if(result){
-    const stock=await db.collection('inventory').find({sku:{$in:result.lines.map(l=>l.sku)}}).toArray()
-    if(result.lines.some(l=>stock.some(s=>s.sku===l.sku&&s.size===l.size&&s.available<l.qty)))return fail('Requested quantity exceeds available stock.')
-   }
-   if(!result||result.total!==b.total)return fail('Check items and current prices. Refresh your shopping bag.')
-   const reference='LU-'+randomBytes(6).toString('hex').toUpperCase()
-   await orders.insertOne({_id:hash(buyer+requestId),owner:buyer,requestId,reference,demo:true,status:'Received',createdAt:new Date(),...result})
-   return ok({reference})
+   if(process.env.LUMA_COD!=='enabled')return fail('Ordering is currently closed.',403)
+   if(!owner)return fail('Refresh checkout to start your session.',401)
+   const result=await createOrder(db,owner,b)
+   return result.error?fail(result.error,409):ok(result)
  }
  const tickets=db.collection('supportTickets'),inventory=db.collection('inventory')
  if(action==='support'||action==='exchange'){
@@ -116,7 +104,7 @@ export async function POST(req){
    let email=field('email'),topic=field('topic'),message=field('message',1000)
    if(action==='exchange'){
      if(!owner)return fail('Sign in or return to your order session.',403)
-     const order=await orders.findOne({owner,demo:true,reference:field('reference'),status:'Delivered'})
+     const order=await orders.findOne({owner,demo:false,reference:field('reference'),status:'Delivered'})
      const line=order?.lines.find(l=>l.sku===field('sku')&&l.size===field('from'))
      const size=field('size')
      if(!line||line.size===size||!catalog.find(d=>d.sku===line.sku)?.sizes.includes(size))return fail('Choose a different available size.')
@@ -129,7 +117,7 @@ export async function POST(req){
  }
  if(!user||!process.env.LUMA_ADMIN_ID||user.id!==process.env.LUMA_ADMIN_ID)return fail('Staff access required.',403)
  if(action==='dashboard'){
-  return ok({orders:await orders.find({demo:true},{projection:{_id:0,reference:1,status:1,lines:1}}).sort({createdAt:-1}).limit(100).toArray(),
+  return ok({orders:await orders.find({demo:false},{projection:{_id:0,reference:1,status:1,lines:1,recipient:1,total:1,paymentStatus:1}}).sort({createdAt:-1}).limit(100).toArray(),
     tickets:await tickets.find({},{projection:{_id:0}}).sort({createdAt:-1}).limit(100).toArray(),
     inventory:await inventory.find({},{projection:{_id:0,sku:1,size:1,version:1,available:1}}).limit(500).toArray()})
  }
@@ -165,7 +153,7 @@ export async function POST(req){
  if(action==='advance'){
   const status=field('status'),next=new Map([['Received','Packing'],['Packing','Dispatched'],['Dispatched','Delivered']]).get(status)
   if(!next)return fail('Invalid transition')
-  const update=await orders.updateOne({demo:true,reference:field('reference'),status},{$set:{status:next}})
+  const update=await orders.updateOne({demo:false,reference:field('reference'),status},{$set:{status:next}})
   if(!update.matchedCount)return fail('Refresh orders to see the current status.')
   return ok({})
  }

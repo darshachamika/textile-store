@@ -31,3 +31,27 @@ h1,h2,h3,.logo,.mast .logo,.coastal .logo,.intro span,.mobileMenu>a{font-family:
 @media(max-width:1270px){.mast nav{display:none}.mast .menuKey{display:flex}.mast .logo{margin-right:auto}.mast{min-height:68px}}
 @media(max-width:760px){.mast .logo{font-size:27px}.hero{min-height:89vw;background-position:72% top}.hero h1{font-size:14vw}.card span{font-size:15px}.swatches{max-height:182px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.authPage{display:grid;grid-template-columns:1fr 1fr;max-width:1180px;margin:55px auto;padding:0 5%;min-height:580px}
+.authArt,.perkArt{background:#e5d2ba url(/coast.png) 82% center/cover no-repeat}
+.authPage section{background:#f6f3eb;padding:clamp(24px,4vw,66px);align-content:center}
+.authPage h2{margin:14px 0;font-size:clamp(40px,4vw,58px);color:var(--pine)}
+.authPage p,.perk p{line-height:1.55;font-size:15px;color:#435048}
+.authPage a{text-decoration:underline;text-underline-offset:3px}
+.authPage label{font-weight:550;font-size:14px}
+.authPage input{margin:7px 0 18px;border:1px solid #bec8c1;border-radius:5px}
+.authPage .primary{width:100%;margin:8px 0 22px}
+.authPage [role=alert]{color:#9c381a}
+.passField{display:block;position:relative}
+.passField input{padding-right:70px}
+.passField button{position:absolute;right:12px;top:21px;font-size:14px;text-decoration:underline}
+.shippingFields{border:0;padding:0;min-width:0}
+.perk{position:fixed;inset:0;margin:auto;padding:0;width:min(680px,92vw);height:fit-content;max-height:90dvh;border:0;border-radius:10px;overflow:auto;background:#fffaf1;color:var(--pine)}
+.perk[open]{display:grid;grid-template-columns:40% 1fr;animation:revealCard .45s both}
+.perk::backdrop{background:#10282199;backdrop-filter:blur(3px)}
+.perkArt{background-position:82% center}
+.perk section{padding:55px 30px 32px;text-align:center}
+.perk h2{font-size:clamp(55px,6vw,86px);margin:12px 0;font-style:italic}
+.perk .primary{margin:18px 0 0;width:100%}
+dialog.perk .dismiss,dialog.perk .later{background:none;border:none;margin:12px auto 0;padding:8px}
+dialog.perk .dismiss{position:absolute;top:0;right:10px;background:#fffaf1;border-radius:50%}
+@media(max-width:700px){.authPage{display:block;margin:20px auto}.authArt{height:190px;background-position:75% 16%}.perk[open]{display:block}.perkArt{height:145px;background-position:75% 15%}.perk section{padding:22px}.perk p{margin:8px 0}}

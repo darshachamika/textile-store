@@ -30,6 +30,6 @@ export function Footer(){
  return <footer className="coastal">
  <section><div className="signature"><Sun/><a href="/" className="logo">LUMA</a><p>Colombo · Sri Lanka</p><a href="/try-on" className="studioLink"><Icon name="star"/>Virtual fitting room</a></div>
  {groups.map(([title,links])=><div key={title}><strong>{title}</strong>{links.map(([label,path])=><a key={path} href={'/'+path}>{label}</a>)}</div>)}</section>
- <div className="legal"><span>© {new Date().getFullYear()} Luma · Demo store</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button onClick={()=>window.scrollTo(0,0)}>Back to top</button></div>
+ <div className="legal"><span>© {new Date().getFullYear()} Luma · Sri Lanka</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button onClick={()=>window.scrollTo(0,0)}>Back to top</button></div>
  </footer>
 }

@@ -18,9 +18,8 @@ export default function Product({d,items,cart,B,heart}){
  <h3>{money(d.priceMinor)}</h3><p>Colour · {d.color}</p>
  <div className="sizes">{d.sizes.map(s=><button disabled={d.unavailable?.includes(s)} key={s} aria-pressed={size===s} onClick={()=>{S(s);A(false)}}>{s}</button>)}</div>
  {chart&&<FitAdvice selected={size} d={d} chart={chart} onSelect={s=>{S(s);A(false)}}/>}
- {chart&&<details><summary>{chart.sample?'Sample dress size chart':'Dress size chart'}</summary><SizeTable chart={chart}/></details>}
+ {chart&&<details><summary>Dress size chart</summary><SizeTable chart={chart}/></details>}
  {supportsChart(d)&&!chart&&<p>Measurements unavailable for this dress.</p>}
- {!supportsChart(d)&&d.sizes.includes('XS')&&<details><summary>Sample size guide</summary>{d.sizes.map((s,i)=><p key={s}>{s} · Chest {84+i*5} cm · Waist {66+i*5} cm</p>)}</details>}
  <button className="primary" disabled={!size} onClick={add}>{size?'Add to bag':'Select a size'}</button>
  {category(d)&&<a className="secondary" href={'/try-on?sku='+d.sku}>Try on with my photo</a>}
  {added&&<a className="secondary" href="/cart">Added · View bag</a>}
