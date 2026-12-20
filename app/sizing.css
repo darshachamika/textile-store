@@ -36,3 +36,10 @@
 .fitMap p{font-size:14px;color:#4e5b53}
 @media(max-width:440px){.zoneGrid{grid-template-columns:16% 1fr;gap:6px}.fitMap{padding:10px}.zoneLine{font-size:13px;grid-template-columns:1fr 1.2fr 1.1fr}}
 .photoEstimate{background:#f1f6f2;border-radius:8px;padding:18px;margin:20px 0}.photoEstimate summary{color:var(--pine);font-weight:600}.photoEstimate fieldset{min-width:0;border:0;padding:16px 0 0}.photoEstimate input{background:white}
+.rating{border:1px solid #c6d8cf;padding:18px;margin:24px 0;min-width:0}
+.rating legend{color:var(--pine);font-weight:600}
+.rating>div{display:flex;flex-wrap:wrap;gap:8px}
+.rating>div button{border:1px solid var(--pine);padding:11px;border-radius:5px}
+.rating button[aria-pressed=true]{background:var(--pine);color:white}
+.rating .textAction{text-decoration:underline;margin-top:16px}
+.pastFit{border-left:3px solid var(--pine);padding-left:12px}

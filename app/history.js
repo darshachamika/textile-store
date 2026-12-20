@@ -1,3 +1,5 @@
+import Feedback from './fit-feedback'
+import {supportsChart} from '../lib/size-chart.mjs'
 import {useState,useEffect} from 'react'
 import {call} from './customer'
 import {money} from '../lib/merchandise.mjs'
@@ -22,6 +24,7 @@ export default function History({section,items}){
  {list.map(o=><section className="receipt" key={o.reference}><strong>{o.reference}</strong><h3>{o.status} · {money(o.total)}</h3>
  <p>{new Date(o.createdAt).toLocaleDateString('en-GB')} · {o.zone}</p>
  {o.lines.map(l=><p key={l.sku+l.size}>{l.name} · {l.size} × {l.qty}</p>)}
+ {o.status==='Delivered'&&o.lines.map(l=>supportsChart(items.find(d=>d.sku===l.sku))&&<Feedback key={l.sku+l.size} line={l} order={o}/>)}
  {o.status==='Delivered'&&o.lines.map(l=><Exchange key={l.sku+l.size} line={l} order={o} items={items}/>)}
  <a href={'/tracking?ref='+o.reference}>Track order</a></section>)}
  <a className="secondary" href="/shop">Continue shopping</a></main>
