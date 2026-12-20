@@ -54,3 +54,5 @@
  .welcome{background-position:70% center}.club{margin-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.story{animation:none}.spread .picture,.campaign{transition:none}}
+.testNote{padding:20px;background:#fff0cd;border-left:4px solid #915528;line-height:1.6}
+.testNote button{text-decoration:underline}
