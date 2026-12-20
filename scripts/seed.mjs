@@ -14,7 +14,7 @@ try {
   for(const item of samples){
     await db.collection("products").updateOne({sku:item.sku},{$setOnInsert:item},{upsert:true})
   }
-  console.log("Indexes and sample dresses ready")
+  console.log("Catalog records and indexes ready")
 } finally {
   await globalThis.storeClient?.close()
 }

@@ -60,7 +60,7 @@ export default function FittingRoom({items}){
    if(f.size>10485760)return M('Choose a smaller photo.')
    F(f);U(URL.createObjectURL(f))
  }}/></label>
- <label className="agree"><input type="checkbox" disabled={busy} checked={consent} onChange={e=>C(e.target.checked)}/>{local?'I agree to process my photo on the store server. Temporary images are removed after processing.':'I agree to send my photo to the public FASHN VTON 1.5 demo on Hugging Face. The provider may retain files. Use a non-sensitive photo.'}</label>
+ <label className="agree"><input type="checkbox" disabled={busy} checked={consent} onChange={e=>C(e.target.checked)}/>{local?'I agree to process my photo on the store server. Temporary images are removed after processing.':'I agree to send my photo to the public FASHN VTON 1.5 service on Hugging Face. The provider may retain files. Use a non-sensitive photo.'}</label>
  <button className="primary" disabled={!file||busy||!consent||(local&&!available)} onClick={run}><Icon name="star"/>{busy?'Generating…':'Generate my look'}</button>
  {message&&<div role="alert" className="fitError">{message}{message.includes("HF_TOKEN")&&<p><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noreferrer">Hugging Face token settings</a> · Add a read token to .env.local and restart the server. Never enter it on this page.</p>}</div>}
  {file&&<button className="secondary" onClick={clear}>{busy?'Cancel and clear local photo':'Clear local images'}</button>}
