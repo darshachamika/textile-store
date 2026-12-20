@@ -14,3 +14,13 @@
 .chartEditor .verify{display:flex;align-items:center;gap:10px;font-size:14px}
 .chartEditor .verify input{width:18px;flex:none}
 .chartEditor summary{color:var(--pine);font-weight:600}
+.fitAdvice{background:#f1f6f2;border:1px solid #d6e4db;padding:18px 20px;border-radius:8px;margin:18px 0;color:var(--pine)}
+.fitAdvice strong{letter-spacing:.12em}
+.fitAdvice h3{margin:12px 0;font-size:28px}
+.fitAdvice p{font-size:15px;line-height:1.5;margin:10px 0}
+.fitAdvice .textAction,.fitAdvice a{display:inline-block;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin:8px 15px 5px 0}
+.fitAdvice .bodyFields{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fitAdvice .bodyFields input,.fitAdvice .bodyFields select{min-width:0}
+.fitAdvice .primary{background:var(--pine)}
+.fitAdvice details{margin:10px 0}
+.split:has(.fitAdvice){align-items:start}
