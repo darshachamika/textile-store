@@ -124,7 +124,7 @@ export async function POST(req){
  if(action==='saveSizeChart'){
   const sku=field('sku')
   const original=catalog.find(p=>p.sku===sku)
-  if(!supportsChart(original))return fail('Choose an adult dress.')
+  if(!supportsChart(original))return fail('Choose a dress.')
   const products=db.collection('products')
   const product=await products.findOne({sku},{projection:{sizes:1}})
   const chart=parseChart(b.chart,product?.sizes??original.sizes)
