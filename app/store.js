@@ -3,6 +3,7 @@ import {useState,useEffect} from 'react'
 import {Icon} from './glyph'
 import FittingRoom from './fitting-room'
 import Service from './service'
+import Measurements from './measurements'
 import Account from './customer'
 import Checkout from './checkout-form'
 import History from './history'
@@ -27,7 +28,7 @@ export default function Store({section,items,sku}){
  const props={section,cart,B,items,heart,wish,ready}
  return <>
  <Header {...props}/>
- {section==='Virtual try-on'?<FittingRoom items={items}/>:["About Luma","Shipping","Returns & exchanges","Privacy","Terms","Size guide","Frequently asked questions","Contact","Admin","Admin inventory","Admin orders","Admin support"].includes(section)?<Service {...props}/>:['My account','Register','Login','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History {...props}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
+ {section==='My measurements'?<Measurements/>:section==='Virtual try-on'?<FittingRoom items={items}/>:["About Luma","Shipping","Returns & exchanges","Privacy","Terms","Size guide","Frequently asked questions","Contact","Admin","Admin inventory","Admin orders","Admin support"].includes(section)?<Service {...props}/>:['My account','Register','Login','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History {...props}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
  <Footer/>
  </>
 }

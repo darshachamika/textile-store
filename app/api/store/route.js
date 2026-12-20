@@ -1,3 +1,4 @@
+import {parseProfile} from '../../../lib/size-profile.mjs'
 import {cookies} from 'next/headers'
 import {database} from '../../../lib/db.mjs'
 import {randomBytes,randomUUID,createHash,scrypt,timingSafeEqual} from 'node:crypto'
@@ -48,6 +49,17 @@ export async function POST(req){
    return ok({address:user?.address||''})
  }
  const owner=user?.id||session?.guest
+ if(action==='measurements'){
+  return Response.json({signedIn:Boolean(user),profile:user?.measurements??null},{headers:{'Cache-Control':'no-store'}})
+ }
+ if(action==='saveMeasurements'||action==='deleteMeasurements'){
+  if(!user)return fail('Please sign in to manage measurements.',401)
+  const remove=action==='deleteMeasurements'
+  const profile=remove?null:parseProfile(b.profile)
+  if(!remove&&!profile)return fail('Check the centimetre values and fit preference.')
+  await users.updateOne({_id:user._id},remove?{$unset:{measurements:''}}:{$set:{measurements:profile}})
+  return Response.json({signedIn:true,profile},{headers:{'Cache-Control':'no-store'}})
+ }
  if(action==='profile'&&user){
    if(!field('name'))return fail('Enter your name.')
    await users.updateOne({_id:user._id},{$set:{name:field('name'),address:field('address',300)}})

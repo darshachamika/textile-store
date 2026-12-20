@@ -3,7 +3,7 @@ import {useRef} from 'react'
 import {Icon} from './glyph'
 const groups=[
  ['Shop',[['All products','shop'],['New arrivals','new-arrivals'],['Dresses','dresses'],['Women','women'],['Men','men'],['Kids','kids'],['Accessories','accessories'],['Beauty','beauty']]],
- ['My Luma',[['Virtual try-on','try-on'],['My account','account'],['Saved styles','wishlist'],['Shopping bag','cart'],['My orders','orders']]],
+ ['My Luma',[['Virtual try-on','try-on'],['My account','account'],['My measurements','account/measurements'],['Saved styles','wishlist'],['Shopping bag','cart'],['My orders','orders']]],
  ['Customer care',[['Track an order','tracking'],['Size guide','size-guide'],['Delivery','shipping'],['Returns & exchanges','returns'],['FAQs','faq'],['Contact us','contact']]]
 ]
 export function Sun(){

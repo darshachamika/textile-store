@@ -18,7 +18,7 @@ export default function Account({section}){
   M(r.error||'Saved')
  }
  return <main className="box"><h2>{section}</h2>
- {!auth&&<p><a href="/orders">My orders</a> · <a href="/wishlist">Wishlist</a> · <a href="/account/addresses">Address book</a></p>}
+ {!auth&&<p><a href="/account/measurements">My measurements</a> · <a href="/orders">My orders</a> · <a href="/wishlist">Wishlist</a> · <a href="/account/addresses">Address book</a></p>}
  {auth||profile?<form onSubmit={submit}>
  {(!auth||register)&&<label>Full name<input name="name" required maxLength={120} defaultValue={profile?.name}/></label>}
  {auth?<><label>Email<input type="email" name="email" required autoComplete="email"/></label><label>Password · 12 characters minimum<input type="password" required name="password" minLength={12} maxLength={128} autoComplete={register?'new-password':'current-password'}/></label></>:<><p>{profile.email}</p><details><summary>Account ID</summary>{profile.id}</details><label>Default delivery address<input name="address" defaultValue={profile.address} maxLength={300}/></label></>}

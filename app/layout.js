@@ -1,5 +1,6 @@
 import './style.css'
 import './shop.css'
+import './sizing.css'
 import './fitting.css'
 import './chrome.css'
 import Intro from './intro'
