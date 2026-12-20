@@ -1,6 +1,6 @@
 # LUMA | Sri Lankan department store
 
-Next.js App Router and MongoDB development store. The sample catalog has 22 products including nine dresses. The browser retains SKU-based wishlist and bag entries. Demo checkout uses server pricing. No card processor, real shipment, AI model or photo intake is enabled.
+Next.js App Router and MongoDB development store. The sample catalog has 22 products including nine dresses. The browser retains SKU-based wishlist and bag entries. Demo checkout uses server pricing. No card processor or real shipment is enabled.
 
 ## Run
 
@@ -23,6 +23,7 @@ Without MongoDB the catalog uses built-in examples. Accounts, tickets and checko
 2. Register with fictional details. Submit a demo checkout and compare totals with the bag and delivery quote. Address and phone inputs in checkout are for validation only.
 3. Verify another account cannot see the order. As staff, update a quantity to zero, reload its product page and check the disabled size. Unconfigured sizes default to available in this demo. Stock is checked but never reserved or deducted.
 4. Advance a demo order through packing, dispatch and delivery. As the buyer request a different size on /orders. Review the ticket in /admin/support. Closing a request does not ship inventory.
-5. Before production complete verification, recovery, abuse controls, stock reservations, payment reconciliation, carrier connections, retention policies, localization and operational testing. Do not use real customer records in this demo.
+5. At /try-on select an adult dress, choose a non-sensitive photo and confirm sharing. The server validates and re-encodes the photo before sending it to the public FASHN VTON 1.5 Hugging Face Space. No API key is required. Shared GPU quotas apply. Use a private endpoint and establish retention controls before any commercial rollout. Hosting needs a Node runtime with public image assets and support for long requests. This route does not persist images or guarantee provider deletion.
+6. Before production complete verification, recovery, abuse controls, stock reservations, payment reconciliation, carrier connections, retention policies, localization and operational testing. Do not use real customer records in this demo.
 
 [System design](docs/PLAN.md) · [Competitive review](docs/STOREFRONT.md) · [Phase plans](docs/phases)
