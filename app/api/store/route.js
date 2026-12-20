@@ -1,3 +1,4 @@
+import {failureKind} from '../../../lib/availability.mjs'
 import {config,startTest} from '../../../lib/payhere.mjs'
 import {ratings} from '../../../lib/size-feedback.mjs'
 import {parseChart,supportsChart} from '../../../lib/size-chart.mjs'
@@ -172,5 +173,9 @@ export async function POST(req){
   return ok({})
  }
  return fail('Action unavailable',403)
- }catch(e){return fail(e.code===11000?'Already submitted. Check your account.':'Service unavailable. Please retry.',503)}
+ }catch(e){
+  const kind=failureKind(e)
+  console.error('Store API unavailable',kind)
+  if(kind==='connection')return fail('Database connection timed out. Please retry later.',503)
+  return fail(e.code===11000?'Already submitted. Check your account.':'Service unavailable. Please retry.',503)}
 }
