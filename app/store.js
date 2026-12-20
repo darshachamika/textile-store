@@ -1,6 +1,9 @@
 "use client"
 import {useState,useEffect} from 'react'
 import {Icon} from './glyph'
+import Account from './customer'
+import Checkout from './checkout-form'
+import History from './history'
 import Listing from './listing'
 import Product from './product'
 import Basket from './basket'
@@ -23,8 +26,8 @@ export default function Store({section,items,sku}){
  return <>
  <header><a className="logo" href="/">LUMA</a>
  <nav>{departments.map(t=><a aria-current={t===section?'page':undefined} key={t} href={'/'+(t==='Shop all'?'shop':t.toLowerCase().replace(' ','-'))}>{t}</a>)}</nav>
- <div className="tools"><a aria-label="Search" href="/search"><Icon name="search"/></a><a aria-label="Wishlist" href="/wishlist"><Icon name="heart" on={wish.length>0}/></a><a aria-label="Bag" href="/cart"><Icon name="bag"/><small>{cart.reduce((n,l)=>n+l.qty,0)}</small></a></div></header>
- {section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
+ <div className="tools"><a href="/account">Account</a><a aria-label="Search" href="/search"><Icon name="search"/></a><a aria-label="Wishlist" href="/wishlist"><Icon name="heart" on={wish.length>0}/></a><a aria-label="Bag" href="/cart"><Icon name="bag"/><small>{cart.reduce((n,l)=>n+l.qty,0)}</small></a></div></header>
+ {['My account','Register','Login','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History section={section}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
  <footer><a href="/shop">All products</a><a href="/wishlist">Wishlist</a><span>Luma · Sri Lanka · Demo store</span></footer>
  </>
 }
