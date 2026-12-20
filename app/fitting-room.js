@@ -8,9 +8,13 @@ export default function FittingRoom({items}){
  const choices=dresses.filter(d=>filter==='All'||d.dept===filter||d.type===filter)
  const [dress,D]=useState(dresses[0]),[file,F]=useState(null),[url,U]=useState(''),[result,R]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[consent,C]=useState(false)
  const [engine,choose]=useState('fashn'),[available,availability]=useState(null)
+ const [status,setStatus]=useState(null),[backup,allowBackup]=useState(false),[provider,showProvider]=useState('')
+ function refresh(){
+  fetch('/api/try-on',{cache:'no-store'}).then(r=>r.json()).then(r=>{setStatus(r);availability(Boolean(r.local))}).catch(()=>setStatus({error:'Unable to check preview allowance.'}))
+ }
  const local=engine==='klein'
  useEffect(()=>{
-  fetch('/api/try-on',{cache:'no-store'}).then(r=>r.json()).then(r=>availability(Boolean(r.local))).catch(()=>availability(false))
+  refresh()
  },[])
  const controller=useRef(null),input=useRef(null)
  useEffect(()=>{
@@ -24,19 +28,19 @@ export default function FittingRoom({items}){
   controller.current?.abort()
   controller.current=null
   input.current.value=''
-  F(null);U('');R('');C(false);M('');B(false)
+  allowBackup(false);F(null);U('');R('');C(false);M('');B(false)
  }
  async function run(){
   const job=new AbortController()
   controller.current=job
   B(true);R('');M('')
   try{
-   const r=await fetch('/api/try-on?engine='+engine+'&sku='+encodeURIComponent(dress.sku),{method:'POST',headers:{'x-luma-consent':'yes'},body:file,signal:job.signal})
+   const r=await fetch('/api/try-on?engine='+engine+'&sku='+encodeURIComponent(dress.sku),{method:'POST',headers:{'x-luma-consent':'yes','x-luma-backup':!local&&backup?'yes':'no'},body:file,signal:job.signal})
    if(!r.ok){const data=await r.json();if(!job.signal.aborted)M(data.error);return}
    const blob=await r.blob()
-   if(!job.signal.aborted)R(URL.createObjectURL(blob))
+   if(!job.signal.aborted){showProvider(r.headers.get('X-Luma-Provider'));R(URL.createObjectURL(blob))}
   }catch{if(!job.signal.aborted)M('Could not connect. Check your connection and try again.')}
-  finally{if(controller.current===job)B(false)}
+  finally{if(controller.current===job)allowBackup(false);refresh();if(controller.current===job)B(false)}
  }
  if(!dress)return <main>No clothing available.</main>
  return <main className="studio"><h2>Virtual fitting room</h2>
@@ -47,6 +51,8 @@ export default function FittingRoom({items}){
  <label>Browse clothing<select disabled={busy} value={filter} onChange={e=>{const k=e.target.value;filterBy(k);D(dresses.find(d=>k==='All'||d.dept===k||d.type===k));R('');M('')}}>{['All','Women','Men','Kids','Dresses','Sarees'].map(k=><option key={k}>{k}</option>)}</select></label><h3>{dress.name}</h3>
  <div className="swatches">{choices.map(d=><button key={d.sku} aria-label={d.name} aria-pressed={dress.sku===d.sku} disabled={busy} onClick={()=>{D(d);R('');M('')}}><Picture d={d}/></button>)}</div>
  {dress.dept==='Kids'&&<p>Preview the style on an adult photo only. This cannot predict a child’s fit.</p>}
+ <div role="status">{!status?'Checking daily allowance…':status.error||(!status.usage?<p><a href="/login">Sign in</a> to generate a preview.</p>:<p><strong>{status.usage.remaining} of {status.usage.limit} previews left today</strong> · Resets at midnight in Sri Lanka</p>)}</div>
+ {result&&provider&&<p>Generated with {provider}</p>}
  <label>Try-on model
  <select disabled={busy} value={engine} onChange={e=>{clear();choose(e.target.value)}}>
  <option value="fashn">FASHN VTON 1.5 · Hugging Face</option>
@@ -61,7 +67,8 @@ export default function FittingRoom({items}){
    F(f);U(URL.createObjectURL(f))
  }}/></label>
  <label className="agree"><input type="checkbox" disabled={busy} checked={consent} onChange={e=>C(e.target.checked)}/>{local?'I agree to process my photo on the store server. Temporary images are removed after processing.':'I agree to send my photo to the public FASHN VTON 1.5 service on Hugging Face. The provider may retain files. Use a non-sensitive photo.'}</label>
- <button className="primary" disabled={!file||busy||!consent||(local&&!available)} onClick={run}><Icon name="star"/>{busy?'Generating…':'Generate my look'}</button>
+ {!local&&status?.backup&&<label className="agree"><input type="checkbox" checked={backup} disabled={busy} onChange={e=>allowBackup(e.target.checked)}/>If Hugging Face runs out of quota, I agree to send my photo to FASHN Direct for this preview.</label>}
+ <button className="primary" disabled={!status?.usage?.remaining||!file||busy||!consent||(local&&!available)} onClick={run}><Icon name="star"/>{busy?'Generating…':'Generate my look'}</button>
  {message&&<div role="alert" className="fitError">{message}{message.includes("HF_TOKEN")&&<p><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noreferrer">Hugging Face token settings</a> · Add a read token to .env.local and restart the server. Never enter it on this page.</p>}</div>}
  {file&&<button className="secondary" onClick={clear}>{busy?'Cancel and clear local photo':'Clear local images'}</button>}
  {result&&<a download="luma-look.jpg" className="secondary" href={result}>Download preview</a>}
