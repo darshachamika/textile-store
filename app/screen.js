@@ -1,3 +1,4 @@
+import {config} from '../lib/payhere.mjs'
 import {connection} from 'next/server'
 import {notFound} from 'next/navigation'
 import {database} from '../lib/db.mjs'
@@ -24,5 +25,5 @@ export default async function Screen({section,sku}){
    }).filter(d=>d.active)
  }
  if(sku&&!items.some(d=>d.sku===sku))notFound()
- return <Store live={live} offer={offerFrom(process.env)} items={items} section={section} sku={sku}/>
+ return <Store sandbox={!preview&&Boolean(process.env.MONGODB_URI&&config())} live={live} offer={offerFrom(process.env)} items={items} section={section} sku={sku}/>
 }

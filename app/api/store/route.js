@@ -1,3 +1,4 @@
+import {config,startTest} from '../../../lib/payhere.mjs'
 import {ratings} from '../../../lib/size-feedback.mjs'
 import {parseChart,supportsChart} from '../../../lib/size-chart.mjs'
 import {parseProfile} from '../../../lib/size-profile.mjs'
@@ -92,6 +93,15 @@ export async function POST(req){
   return Response.json({feedback:feedback??null},{headers:{'Cache-Control':'no-store'}})
  }
  if(action==='orders')return ok({orders:owner?await orders.find({owner,demo:false},{projection:{_id:0,owner:0}}).sort({createdAt:-1}).limit(50).toArray():[]})
+ if(action==='sandbox'||action==='testStatus'){
+   const settings=config()
+   if(!settings||!owner)return fail('Sandbox unavailable.',403)
+   if(action==='testStatus'){
+    const test=await db.collection('sandboxPayments').findOne({_id:field('reference'),owner})
+    return test?ok({status:test.status}):fail('Payment unavailable.',404)
+   }
+   return ok(await startTest(db,owner,b,settings))
+ }
  if(action==='checkout'){
    if(process.env.LUMA_COD!=='enabled')return fail('Ordering is currently closed.',403)
    if(!owner)return fail('Refresh checkout to start your session.',401)
