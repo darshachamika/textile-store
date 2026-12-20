@@ -1,6 +1,7 @@
 "use client"
 import {useState,useEffect} from 'react'
 import {Icon} from './glyph'
+import Service from './service'
 import Account from './customer'
 import Checkout from './checkout-form'
 import History from './history'
@@ -27,7 +28,10 @@ export default function Store({section,items,sku}){
  <header><a className="logo" href="/">LUMA</a>
  <nav>{departments.map(t=><a aria-current={t===section?'page':undefined} key={t} href={'/'+(t==='Shop all'?'shop':t.toLowerCase().replace(' ','-'))}>{t}</a>)}</nav>
  <div className="tools"><a href="/account">Account</a><a aria-label="Search" href="/search"><Icon name="search"/></a><a aria-label="Wishlist" href="/wishlist"><Icon name="heart" on={wish.length>0}/></a><a aria-label="Bag" href="/cart"><Icon name="bag"/><small>{cart.reduce((n,l)=>n+l.qty,0)}</small></a></div></header>
- {['My account','Register','Login','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History section={section}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
- <footer><a href="/shop">All products</a><a href="/wishlist">Wishlist</a><span>Luma · Sri Lanka · Demo store</span></footer>
+ {["About Luma","Shipping","Returns & exchanges","Privacy","Terms","Size guide","Frequently asked questions","Contact","Admin","Admin inventory","Admin orders","Admin support"].includes(section)?<Service {...props}/>:['My account','Register','Login','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History {...props}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
+ <footer><div><strong>LUMA</strong><p>Demo store · Sri Lanka</p></div>
+ <div><strong>Shopping</strong><a href="/shop">All products</a><a href="/size-guide">Size guide</a><a href="/wishlist">Wishlist</a><a href="/orders">My orders</a></div>
+ <div><strong>Customer care</strong><a href="/tracking">Track order</a><a href="/shipping">Shipping</a><a href="/returns">Returns & exchanges</a><a href="/faq">FAQs</a><a href="/contact">Contact</a></div>
+ <div><strong>Company</strong><a href="/about">About Luma</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></footer>
  </>
 }

@@ -11,9 +11,9 @@ export default function Product({d,items,cart,B,heart}){
  return <main><p><a href="/">Home</a> / <a href={'/'+d.dept.toLowerCase()}>{d.dept}</a> / {d.type}</p>
  <section className="split"><Picture d={d}/><div><strong>{d.sku}</strong><div className="line"><h2>{d.name}</h2>{heart(d)}</div>
  <h3>{money(d.priceMinor)}</h3><p>Colour · {d.color}</p>
- <div className="sizes">{d.sizes.map(s=><button key={s} aria-pressed={size===s} onClick={()=>{S(s);A(false)}}>{s}</button>)}</div>
+ <div className="sizes">{d.sizes.map(s=><button disabled={d.unavailable?.includes(s)} key={s} aria-pressed={size===s} onClick={()=>{S(s);A(false)}}>{s}</button>)}</div>
  {d.sizes.includes('XS')&&<details><summary>Sample size guide</summary>{d.sizes.map((s,i)=><p key={s}>{s} · Chest {84+i*5} cm · Waist {66+i*5} cm</p>)}</details>}
  <button className="primary" disabled={!size} onClick={add}>{size?'Add to bag':'Select a size'}</button>
  {added&&<a className="secondary" href="/cart">Added · View bag</a>}
- </div></section><h2>You may also like</h2><div className="grid">{items.filter(x=>x.sku!==d.sku).sort((a,b)=>Number(b.dept===d.dept)-Number(a.dept===d.dept)).slice(0,4).map(x=><a href={'/products/'+x.sku} key={x.sku} className="card"><Picture d={x}/><span>{x.name}</span>{money(x.priceMinor)}</a>)}</div></main>
+ <p><a href="/shipping">Delivery</a> · <a href="/returns">Exchanges</a></p></div></section><h2>You may also like</h2><div className="grid">{items.filter(x=>x.sku!==d.sku).sort((a,b)=>Number(b.dept===d.dept)-Number(a.dept===d.dept)).slice(0,4).map(x=><a href={'/products/'+x.sku} key={x.sku} className="card"><Picture d={x}/><span>{x.name}</span>{money(x.priceMinor)}</a>)}</div></main>
 }
