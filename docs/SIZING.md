@@ -27,3 +27,11 @@ Open My measurements after signing in. Enter barefoot height, then supply full-l
 The algorithm measures horizontal silhouette spans at approximate bust, waist and hip levels relative to shoulder and hip landmarks. It scales each view by the visible height, approximates circumferences with ellipses and uses front shoulder landmark spacing for shoulder width. Widths include clothing. Pose, lens distortion, hairstyle, perspective, loose fabric and segmentation errors affect results. No accuracy against tape measurements has been established. Use manual measurements for buying decisions.
 
 The [MediaPipe pose model](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) is served locally. The predev and prebuild hooks copy the installed vision runtime into public/mp-runtime. Run npm ci after pulling these changes.
+
+## Fit map and personal feedback
+
+The diagram compares the selected size or best match at the bust, waist and hips. Labels and signed gaps accompany each colour. If no size meets the criteria, the closest row is shown for comparison only.
+
+On /orders, rate an adult dress after its demo order reaches Delivered. The server checks the session owner, order reference, status, SKU and size. A new rating replaces the previous one for that line. Removing it allows any earlier rating for the same style to apply. Guest ratings are tied to the original guest session.
+
+The most recent rating for the same SKU reranks qualifying sizes. Too tight limits suggestions to larger sizes. Too loose limits them to smaller ones. Fits well prioritises that size only if it still qualifies. This is a personal rule, not model training. Shoppers can switch to measurements alone at any time. Ratings never change other shoppers’ results or override stock checks.

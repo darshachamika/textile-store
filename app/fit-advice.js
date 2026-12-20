@@ -1,3 +1,4 @@
+import {personalize} from '../lib/size-feedback.mjs'
 import FitMap from './fit-map'
 import {useEffect,useState} from 'react'
 import {call} from './customer'
@@ -25,7 +26,15 @@ export default function FitAdvice({chart,d,onSelect,selected}){
   })
   return ()=>{active=false}
  },[manual])
- const match=recommend(body,chart,d.unavailable)
+ const [feedback,setFeedback]=useState(null)
+ const [useRating,toggle]=useState(true)
+ useEffect(()=>{
+  let active=true
+  call('fitHistory',{sku:d.sku}).then(r=>{if(active)setFeedback(r.feedback)})
+  return ()=>{active=false}
+ },[d.sku])
+ const base=recommend(body,chart,d.unavailable)
+ const match=useRating?personalize(base,feedback):base
  const best=match?.best
  const available=match?.available
  return <section className="fitAdvice">
@@ -33,8 +42,14 @@ export default function FitAdvice({chart,d,onSelect,selected}){
   {match&&!editing?<div aria-live="polite">
    <h3>{best?'Best match · '+best.size:'No close match'}</h3>
    <p>{manual?'One-time measurements':'Saved measurements'} · {body.fit} fit · {chart.stretch.toLowerCase()} stretch</p>
+   {feedback&&<div className="pastFit">
+    <p>Your last rating for this dress · {feedback.size} · {feedback.rating}</p>
+    {match.conflict&&<p>Your previous fit and current measurements disagree. Check the chart before ordering.</p>}
+    {match.personal&&best&&<p>Personalised using your feedback.</p>}
+    <button className="textAction" onClick={()=>toggle(!useRating)}>{useRating?'Use measurements only':'Include my rating'}</button>
+   </div>}
    {best?<p>Extra room at the bust {best.room.bust} cm, waist {best.room.waist} cm and hips {best.room.hips} cm.</p>:
-    <p>No size meets all three measurements for your preference. Check the chart before choosing.</p>}
+    <p>No size meets all the current fit criteria. Check the chart before choosing.</p>}
    <FitMap match={match} selected={selected}/>
    {best&&!best.available&&<p>{best.size} is sold out. {available?'The nearest available match is '+available.size+'.':'No other available size meets your preference.'}</p>}
    {available&&<button className="secondary" onClick={()=>onSelect(available.size)}>Select size {available.size}</button>}

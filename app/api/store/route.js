@@ -1,3 +1,4 @@
+import {ratings} from '../../../lib/size-feedback.mjs'
 import {parseChart,supportsChart} from '../../../lib/size-chart.mjs'
 import {parseProfile} from '../../../lib/size-profile.mjs'
 import {cookies} from 'next/headers'
@@ -67,6 +68,28 @@ export async function POST(req){
    return ok({saved:true})
  }
  if(action==='me')return ok({user:user?{name:user.name,email:user._id,address:user.address||'',id:user.id}:null})
+ if(action==='rateFit'){
+  if(!owner)return fail('Return to the original order session.',401)
+  const sku=field('sku'),size=field('size'),reference=field('reference')
+  if(!supportsChart(catalog.find(d=>d.sku===sku))||!['',...ratings].includes(b.rating))return fail('Choose a dress and valid rating.')
+  const change=b.rating?{$set:{'lines.$.fitRating':b.rating,'lines.$.ratedAt':new Date()}}:
+   {$unset:{'lines.$.fitRating':'','lines.$.ratedAt':''}}
+  const saved=await orders.updateOne({owner,demo:true,reference,status:'Delivered',lines:{$elemMatch:{sku,size}}},change)
+  if(!saved.matchedCount)return fail('No matching delivered dress in this session.',404)
+  return ok({saved:true})
+ }
+ if(action==='fitHistory'){
+  if(!owner)return ok({feedback:null})
+  const sku=field('sku')
+  const [feedback]=await orders.aggregate([
+   {$match:{owner,demo:true,status:'Delivered','lines.sku':sku}},
+   {$unwind:'$lines'},
+   {$match:{'lines.sku':sku,'lines.fitRating':{$in:ratings}}},
+   {$sort:{'lines.ratedAt':-1}},{$limit:1},
+   {$project:{_id:0,size:'$lines.size',rating:'$lines.fitRating'}}
+  ]).toArray()
+  return Response.json({feedback:feedback??null},{headers:{'Cache-Control':'no-store'}})
+ }
  if(action==='orders')return ok({orders:owner?await orders.find({owner,demo:true},{projection:{_id:0,owner:0}}).sort({createdAt:-1}).limit(50).toArray():[]})
  if(action==='checkout'){
    const requestId=field('requestId')
