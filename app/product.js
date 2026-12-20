@@ -17,7 +17,7 @@ export default function Product({d,items,cart,B,heart}){
  <section className="split"><Picture d={d}/><div><strong>{d.sku}</strong><div className="line"><h2>{d.name}</h2>{heart(d)}</div>
  <h3>{money(d.priceMinor)}</h3><p>Colour · {d.color}</p>
  <div className="sizes">{d.sizes.map(s=><button disabled={d.unavailable?.includes(s)} key={s} aria-pressed={size===s} onClick={()=>{S(s);A(false)}}>{s}</button>)}</div>
- {chart&&<FitAdvice selected={size} d={d} chart={chart} onSelect={s=>{S(s);A(false)}}/>}
+ {chart&&<FitAdvice key={d.sku} selected={size} d={d} chart={chart} onSelect={s=>{S(s);A(false)}}/>}
  {chart&&<details><summary>Dress size chart</summary><SizeTable chart={chart}/></details>}
  {supportsChart(d)&&!chart&&<p>Measurements unavailable for this dress.</p>}
  <button className="primary" disabled={!size} onClick={add}>{size?'Add to bag':'Select a size'}</button>

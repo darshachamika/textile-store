@@ -8,7 +8,7 @@ export default async function Screen({section,sku}){
  const preview=process.env.LUMA_PREVIEW==='1'
  if(!preview)await connection()
  const live=!preview&&Boolean(process.env.MONGODB_URI)&&process.env.LUMA_COD==='enabled'
- let items=catalog.map(d=>({...d,sizeChart:null}))
+ let items=catalog
  if(!preview && process.env.MONGODB_URI){
    const db=await database()
    const rows=await db.collection('products').find({sku:{$in:catalog.map(d=>d.sku)}},{projection:{_id:0,sku:1,name:1,priceMinor:1,sizeChart:1,sizes:1,active:1}}).toArray()

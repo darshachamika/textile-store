@@ -15,7 +15,8 @@ function describe(row){
 
 export default function FitAdvice({chart,d,onSelect,selected}){
  const [body,setBody]=useState(null)
- const [manual,setManual]=useState(false)
+ const kids=d.dept==='Kids'
+ const [manual,setManual]=useState(kids)
  const [editing,edit]=useState(false)
  const [error,setError]=useState('')
  useEffect(()=>{
@@ -30,15 +31,16 @@ export default function FitAdvice({chart,d,onSelect,selected}){
  const [useRating,toggle]=useState(true)
  useEffect(()=>{
   let active=true
+  if(kids)return
   call('fitHistory',{sku:d.sku}).then(r=>{if(active)setFeedback(r.feedback)})
   return ()=>{active=false}
- },[d.sku])
+ },[d.sku,kids])
  const base=recommend(body,chart,d.unavailable)
  const match=useRating?personalize(base,feedback):base
  const best=match?.best
  const available=match?.available
  return <section className="fitAdvice">
-  <strong>{chart.sample?'Sample fit estimate':'Fit estimate'}</strong>
+  <strong>{chart.sample?'Estimated fit · reference chart':'Fit estimate'}</strong>
   {match&&!editing?<div aria-live="polite">
    <h3>{best?'Best match · '+best.size:'No close match'}</h3>
    <p>{manual?'One-time measurements':'Saved measurements'} · {body.fit} fit · {chart.stretch.toLowerCase()} stretch</p>
@@ -72,7 +74,7 @@ export default function FitAdvice({chart,d,onSelect,selected}){
      <p role="alert">{error}</p>
     </form>}
   </>}
-  <a href="/account/measurements">Manage my measurements</a>
-  <p>{chart.sample?'Example measurements only. ':''}This estimate cannot guarantee fit or predict dress length.</p>
+  {!kids&&<a href="/account/measurements">Manage my measurements</a>}
+  <p>{chart.sample?'Based on reference measurements. This dress has not been measured. ':''}This estimate cannot guarantee fit or predict dress length.</p>
  </section>
 }
