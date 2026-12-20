@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: lumastore
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=optional && npm run build
+    startCommand: npm start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /api/try-on
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: LUMA_COD
+        value: disabled
+      - key: LUMA_DAILY_PREVIEWS
+        value: "3"
