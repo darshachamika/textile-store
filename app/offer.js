@@ -10,7 +10,7 @@ export default function Offer({offer,section}){
    if(!ref.current||document.querySelector('dialog[open]'))return
    ref.current.showModal()
    try{sessionStorage.setItem(offer.code,'seen')}catch{}
-  },4900)
+  },21000)
   return ()=>clearTimeout(timer)
  },[offer,section])
  if(!offer)return null
