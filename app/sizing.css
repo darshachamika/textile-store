@@ -24,3 +24,14 @@
 .fitAdvice .primary{background:var(--pine)}
 .fitAdvice details{margin:10px 0}
 .split:has(.fitAdvice){align-items:start}
+.fitMap{background:white;border-radius:8px;padding:15px;margin:16px 0;font-size:14px}
+.zoneGrid{display:grid;grid-template-columns:21% 1fr;align-items:center;gap:12px;margin-top:12px}
+.zoneGrid svg{width:100%;height:auto;max-height:135px}
+.zoneLine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+.zoneLine span:first-child{text-transform:capitalize}
+.zoneLine span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+[data-fit="Tight"]{color:#9d3929;fill:#d96b50}
+[data-fit="In range"]{color:#156047;fill:#4e9a77}
+[data-fit="Loose"]{color:#78520d;fill:#dfa844}
+.fitMap p{font-size:14px;color:#4e5b53}
+@media(max-width:440px){.zoneGrid{grid-template-columns:16% 1fr;gap:6px}.fitMap{padding:10px}.zoneLine{font-size:13px;grid-template-columns:1fr 1.2fr 1.1fr}}
