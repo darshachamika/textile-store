@@ -1,7 +1,10 @@
+import {getChart,supportsChart} from '../lib/size-chart.mjs'
+import {SizeTable} from './size-chart'
 import {useState} from 'react'
 import {money} from '../lib/merchandise.mjs'
 import {Picture} from './picture'
 export default function Product({d,items,cart,B,heart}){
+ const chart=getChart(d)
  const [size,S]=useState(''),[added,A]=useState(false)
  function add(){
   const same=l=>l.sku===d.sku&&l.size===size
@@ -12,7 +15,9 @@ export default function Product({d,items,cart,B,heart}){
  <section className="split"><Picture d={d}/><div><strong>{d.sku}</strong><div className="line"><h2>{d.name}</h2>{heart(d)}</div>
  <h3>{money(d.priceMinor)}</h3><p>Colour · {d.color}</p>
  <div className="sizes">{d.sizes.map(s=><button disabled={d.unavailable?.includes(s)} key={s} aria-pressed={size===s} onClick={()=>{S(s);A(false)}}>{s}</button>)}</div>
- {d.sizes.includes('XS')&&<details><summary>Sample size guide</summary>{d.sizes.map((s,i)=><p key={s}>{s} · Chest {84+i*5} cm · Waist {66+i*5} cm</p>)}</details>}
+ {chart&&<details><summary>{chart.sample?'Sample dress size chart':'Dress size chart'}</summary><SizeTable chart={chart}/></details>}
+ {supportsChart(d)&&!chart&&<p>Measurements unavailable for this dress.</p>}
+ {!supportsChart(d)&&d.sizes.includes('XS')&&<details><summary>Sample size guide</summary>{d.sizes.map((s,i)=><p key={s}>{s} · Chest {84+i*5} cm · Waist {66+i*5} cm</p>)}</details>}
  <button className="primary" disabled={!size} onClick={add}>{size?'Add to bag':'Select a size'}</button>
  {d.dept==='Women'&&d.type==='Dresses'&&<a className="secondary" href={'/try-on?sku='+d.sku}>Try on with my photo</a>}
  {added&&<a className="secondary" href="/cart">Added · View bag</a>}

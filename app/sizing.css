@@ -5,3 +5,12 @@
 .measurePage form{border-top:1px solid #d4ded9}
 .measurePage .primary{background:var(--pine)}
 @media(max-width:520px){.bodyFields{grid-template-columns:1fr;gap:14px}}
+.chartWrap{overflow-x:auto}
+.chartWrap table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.chartWrap caption{text-align:left;margin:12px 0;font-weight:600}
+.chartWrap th{text-transform:capitalize;background:#edf3ef;color:var(--pine)}
+.chartWrap td,.chartWrap th{padding:9px 6px;border-bottom:1px solid #d4ded9}
+.box .chartWrap input[type=number]{width:100%;min-width:66px;padding:10px 4px;margin:0}
+.chartEditor .verify{display:flex;align-items:center;gap:10px;font-size:14px}
+.chartEditor .verify input{width:18px;flex:none}
+.chartEditor summary{color:var(--pine);font-weight:600}

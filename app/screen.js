@@ -9,7 +9,7 @@ export default async function Screen({section,sku}){
  let items=catalog
  if(!preview && process.env.MONGODB_URI){
    const db=await database()
-   const rows=await db.collection('products').find({sku:{$in:catalog.map(d=>d.sku)}},{projection:{_id:0,sku:1,name:1,priceMinor:1,sizes:1,active:1}}).toArray()
+   const rows=await db.collection('products').find({sku:{$in:catalog.map(d=>d.sku)}},{projection:{_id:0,sku:1,name:1,priceMinor:1,sizeChart:1,sizes:1,active:1}}).toArray()
    const stock=await db.collection('inventory').find({sku:{$in:catalog.map(d=>d.sku)}},{projection:{_id:0,sku:1,size:1,available:1}}).toArray()
    items=catalog.map(d=>({...d,unavailable:stock.filter(s=>s.sku===d.sku&&s.available===0).map(s=>s.size),...rows.find(r=>r.sku===d.sku)})).filter(d=>d.active)
  }
