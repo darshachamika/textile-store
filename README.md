@@ -24,3 +24,9 @@ Run npm test and npm run build before merging. Use npm start after building.
 ## Scope
 
 AI try-on, authentication, inventory management, orders and payments are planned. This starter does not accept purchases. The generated product images, sizes and prices are examples.
+
+## Coastal storefront
+
+[Competitive review, interface and roadmap](docs/STOREFRONT.md)
+
+The demo includes search, filters, a local wishlist and bag, and simulated checkout. For a static sample-only build set LUMA_PREVIEW=1 before npm run build and serve out/. Leave it unset for a database-backed server. Use a fresh development database for the COAST collection to avoid mixing legacy DRESS samples. Virtual try-on is a roadmap feature.
