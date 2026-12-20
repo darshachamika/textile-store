@@ -1,5 +1,5 @@
 import {catalog} from '../../../lib/merchandise.mjs'
-import {cleanPhoto,generate} from '../../../lib/fitting.mjs'
+import {cleanPhoto,generate,failure} from '../../../lib/fitting.mjs'
 export const runtime='nodejs'
 export const maxDuration=180
 let running=0
@@ -18,6 +18,9 @@ export async function POST(req){
   catch{return error('Use a clear JPEG, PNG or WebP image, at least 256 pixels on each side and under 20 megapixels.',400)}
   const image=await generate(person,dress,AbortSignal.any([req.signal,AbortSignal.timeout(165000)]))
   return new Response(image,{headers:{'Content-Type':'image/jpeg','Cache-Control':'private, no-store'}})
- }catch{return error('The shared GPU could not finish this preview. Try again later.',503)}
+  }catch(e){
+  const [status,message]=failure(e,Boolean(process.env.HF_TOKEN?.trim()))
+  return error(message,status)
+ }
  finally{running--}
 }
