@@ -5,7 +5,7 @@ import {klein,installed} from '../../../lib/klein.mjs'
 import {catalog} from '../../../lib/merchandise.mjs'
 import {cleanPhoto,generate,failure} from '../../../lib/fitting.mjs'
 export const runtime='nodejs'
-export const maxDuration=920
+export const maxDuration=300
 let running=0,localRunning=false
 const backupKey=()=>process.env.FASHN_API_KEY?.trim()
 async function account(req){
@@ -45,7 +45,9 @@ export async function POST(req){
   if(!reserved)return error('Daily preview limit reached. Try again at midnight Sri Lanka time.',429)
   let image,provider
   try{
-   const signal=()=>AbortSignal.any([req.signal,AbortSignal.timeout(165000)])
+   // Share the request budget across both providers, leaving time for refunds.
+   const deadline=AbortSignal.timeout(270000)
+   const signal=()=>AbortSignal.any([req.signal,deadline,AbortSignal.timeout(165000)])
    const key=backupKey()
    const backup=key&&req.headers.get('x-luma-backup')==='yes'?()=>direct(person,dress,signal(),key):null
    const result=local?{image:await klein(person,dress,req.signal),provider:'Local'}:
