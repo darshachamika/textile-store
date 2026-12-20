@@ -1,0 +1,33 @@
+:root{--display:"Cormorant Garamond Variable",Georgia,serif}
+body{font-family:"DM Sans Variable",Arial,sans-serif;background:#fffefa}
+h1,h2,h3,.logo,.mast .logo,.coastal .logo,.intro span,.mobileMenu>a{font-family:var(--display);font-weight:500;letter-spacing:-.035em}
+.mast .logo,.coastal .logo,.intro span{letter-spacing:.15em}
+.mast .logo{font-size:39px;font-weight:600}
+.mast nav{gap:clamp(14px,1.45vw,32px)}
+.mast nav a{font-size:14px;font-weight:500}
+.hero{background-position:50% 16%;min-height:41vw}
+.hero h1{font-size:clamp(70px,9.2vw,166px);line-height:.83}
+.hero h1 em{font-weight:450}
+.primary,.secondary{transition:background .25s,box-shadow .25s,transform .25s}
+.primary{background:var(--pine);font-weight:550}
+.primary:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 16px #12251c25}
+.card{overflow:hidden}
+.card .picture{transition:transform .65s ease;transform-origin:50% 100%}
+.card:hover .picture{transform:scale(1.035)}
+.card span{font-size:17px;font-weight:550}
+.grid article{animation:revealCard .5s both}
+.grid article:nth-child(4n+2){animation-delay:.06s}
+.grid article:nth-child(4n+3){animation-delay:.12s}
+.grid article:nth-child(4n){animation-delay:.18s}
+@keyframes revealCard{from{opacity:0;transform:translateY(12px)}}
+.swatches{max-height:260px;overflow:auto;padding:5px;scrollbar-color:var(--pine) #edece6}
+.swatches button{min-width:0}
+.intro{animation-duration:3.15s;background:radial-gradient(ellipse at center,#235448,#0e302a)}
+.intro span{animation-duration:1.25s}
+.intro i{animation-duration:2.7s}
+.intro small{position:absolute;bottom:8%;background:none;font:500 14px "DM Sans Variable",sans-serif;color:var(--cream);letter-spacing:.06em;text-decoration:underline;text-underline-offset:6px}
+.intro .sun{animation:sunrise 1.55s ease both}
+@keyframes sunrise{from{transform:translateY(30px);opacity:0;clip-path:inset(100% 0 0)}to{transform:translateY(0);opacity:1;clip-path:inset(0)}}
+@media(max-width:1270px){.mast nav{display:none}.mast .menuKey{display:flex}.mast .logo{margin-right:auto}.mast{min-height:68px}}
+@media(max-width:760px){.mast .logo{font-size:27px}.hero{min-height:89vw;background-position:72% top}.hero h1{font-size:14vw}.card span{font-size:15px}.swatches{max-height:182px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

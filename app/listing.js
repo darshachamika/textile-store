@@ -17,6 +17,6 @@ export default function Listing({section,items,wish,heart}){
  <select aria-label="Sort" value={sort} onChange={e=>O(e.target.value)}><option value="">Featured</option><option value="1">Price low to high</option><option value="-1">Price high to low</option></select></section>}
  <section className="grid">{list.map(d=><article key={d.sku}><a className="card" href={'/products/'+d.sku}><Picture d={d}/><span>{d.name}</span>{money(d.priceMinor)}</a>{heart(d)}</article>)}</section>
  {!list.length&&<p>No items here yet. <a href="/shop">Browse all styles</a></p>}
- {home&&<><h2>Shop by department</h2><section className="grid">{['Women','Men','Kids','Accessories','Beauty'].map(k=>{const d=items.find(x=>x.dept===k);return d&&<a className="card" key={k} href={'/'+k.toLowerCase()}><Picture d={d}/><span>{k}</span></a>})}</section></>}
+ {home&&<><h2>Shop by department</h2><section className="grid">{['Women','Men','Kids','Girls','Sarees','Accessories','Beauty'].map(k=>{const d=select(items,k).find(x=>['mens','sarees','junior'].includes(x.sheet))||select(items,k)[0];return d&&<a className="card" key={k} href={'/'+k.toLowerCase()}><Picture d={d}/><span>{k}</span></a>})}</section></>}
  </main></>
 }

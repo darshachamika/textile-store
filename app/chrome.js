@@ -2,7 +2,7 @@
 import {useRef} from 'react'
 import {Icon} from './glyph'
 const groups=[
- ['Shop',[['All products','shop'],['New arrivals','new-arrivals'],['Dresses','dresses'],['Women','women'],['Men','men'],['Kids','kids'],['Accessories','accessories'],['Beauty','beauty']]],
+ ['Shop',[['All products','shop'],['New arrivals','new-arrivals'],['Dresses','dresses'],['Women','women'],['Men','men'],['Kids','kids'],['Girls','girls'],['Sarees','sarees'],['Accessories','accessories'],['Beauty','beauty']]],
  ['My Luma',[['Virtual try-on','try-on'],['My account','account'],['My measurements','account/measurements'],['Saved styles','wishlist'],['Shopping bag','cart'],['My orders','orders']]],
  ['Customer care',[['Track an order','tracking'],['Size guide','size-guide'],['Delivery','shipping'],['Returns & exchanges','returns'],['FAQs','faq'],['Contact us','contact']]]
 ]
@@ -16,7 +16,7 @@ export function Header({section,cart,wish}){
  const menu=useRef(null)
  const links=groups[0][1].map(([title,path])=><a key={path} href={'/'+path} aria-current={(title===section||path==='shop'&&section==='Shop all')?'page':undefined}>{title}</a>)
  return <>
- <div className="ribbon"><a href="/try-on"><Icon name="star"/>See yourself in a new dress · Virtual try-on</a></div>
+ <div className="ribbon"><a href="/try-on"><Icon name="star"/>Try your favourite styles · Virtual try-on</a></div>
  <header className="mast">
  <button className="menuKey" aria-label="Open shop menu" onClick={()=>menu.current.showModal()}><svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6"><path d="M2 6H22M2 12H22M2 18H17"/></svg></button>
  <a href="/" className="logo">LUMA</a><nav aria-label="Departments">{links}</nav>
