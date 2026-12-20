@@ -2,6 +2,7 @@
 import {useState,useEffect,useRef} from "react"
 
 const paths={
+ user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0Z',
  search:"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6",
  heart:"M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z",
  bag:"M4 7h16l1 15H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3",
