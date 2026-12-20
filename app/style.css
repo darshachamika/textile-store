@@ -1,0 +1,8 @@
+body{margin:0;background:#fffcf8;color:#41292a;font:16px Arial,sans-serif}
+main{max-width:1400px;margin:auto;padding:0 6%}
+header{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid #dbcac6;font:32px Georgia;letter-spacing:5px}
+span,p{font:14px Arial;letter-spacing:1px;color:#70474e}
+h1{font:normal clamp(40px,6vw,88px) Georgia;letter-spacing:-.04em}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px}
+div{background:#f4eeea url(/dresses.png) no-repeat;background-size:200% 200%;aspect-ratio:4/5;border-block:24px solid #f4eeea}
+h2{font:24px Georgia;margin-bottom:10px}
