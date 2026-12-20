@@ -35,3 +35,4 @@
 [data-fit="Loose"]{color:#78520d;fill:#dfa844}
 .fitMap p{font-size:14px;color:#4e5b53}
 @media(max-width:440px){.zoneGrid{grid-template-columns:16% 1fr;gap:6px}.fitMap{padding:10px}.zoneLine{font-size:13px;grid-template-columns:1fr 1.2fr 1.1fr}}
+.photoEstimate{background:#f1f6f2;border-radius:8px;padding:18px;margin:20px 0}.photoEstimate summary{color:var(--pine);font-weight:600}.photoEstimate fieldset{min-width:0;border:0;padding:16px 0 0}.photoEstimate input{background:white}

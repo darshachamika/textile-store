@@ -19,3 +19,11 @@ The calculation uses garment circumference minus body circumference in centimetr
 Subtract 0, 1 or 2 cm from each target for no, light or moderate stretch respectively. Reject a row when any gap is more than 4 cm below target or 7 cm above it. Also require minimum gaps of 2, 1 or 0 cm respectively. Rank eligible sizes by the sum of squared deviations from the adjusted targets. Break ties in chart order. Show the closest size even if sold out, but only offer an in-stock qualifying size for selection. Inventory without a recorded quantity follows the demo store's available-by-default behavior.
 
 These are starting assumptions for adult dresses, not validated tailoring standards. Check the thresholds against measured garments and wearer feedback before commercial use. Flared skirts and fitted bodices may require different rules. Do not infer fit from generated photos.
+
+## Photo estimates (experimental)
+
+Open My measurements after signing in. Enter barefoot height, then supply full-length front and side photos of the same person. MediaPipe Pose Landmarker Lite runs in the browser. No photo is uploaded by this feature. Select Use estimates, check each field, then Save measurements. The separate virtual fitting room has its own consent and provider settings.
+
+The algorithm measures horizontal silhouette spans at approximate bust, waist and hip levels relative to shoulder and hip landmarks. It scales each view by the visible height, approximates circumferences with ellipses and uses front shoulder landmark spacing for shoulder width. Widths include clothing. Pose, lens distortion, hairstyle, perspective, loose fabric and segmentation errors affect results. No accuracy against tape measurements has been established. Use manual measurements for buying decisions.
+
+The [MediaPipe pose model](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) is served locally. The predev and prebuild hooks copy the installed vision runtime into public/mp-runtime. Run npm ci after pulling these changes.
