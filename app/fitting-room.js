@@ -47,7 +47,7 @@ export default function FittingRoom({items}){
  }}/></label>
  <label className="agree"><input type="checkbox" disabled={busy} checked={consent} onChange={e=>C(e.target.checked)}/>I agree to send my photo to the public FASHN VTON 1.5 demo on Hugging Face. The provider may retain files. Use a non-sensitive photo.</label>
  <button className="primary" disabled={!file||busy||!consent} onClick={run}><Icon name="star"/>{busy?'Generating…':'Generate my look'}</button>
- {message&&<p role="alert">{message}</p>}
+ {message&&<div role="alert" className="fitError">{message}{message.includes("HF_TOKEN")&&<p><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noreferrer">Hugging Face token settings</a> · Add a read token to .env.local and restart the server. Never enter it on this page.</p>}</div>}
  {file&&<button className="secondary" onClick={clear}>{busy?'Cancel and clear local photo':'Clear local images'}</button>}
  {result&&<a download="luma-look.jpg" className="secondary" href={result}>Download preview</a>}
  <p>AI may change details. Use the size chart to check fit. Clearing removes local previews only.</p>
