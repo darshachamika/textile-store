@@ -1,8 +1,11 @@
 import {useState,useRef,useEffect} from 'react'
+import {category} from '../lib/collections.mjs'
 import {Picture} from './picture'
 import {Icon} from './glyph'
 export default function FittingRoom({items}){
- const dresses=items.filter(d=>d.dept==='Women'&&d.type==='Dresses')
+ const dresses=items.filter(category)
+ const [filter,filterBy]=useState('All')
+ const choices=dresses.filter(d=>filter==='All'||d.dept===filter||d.type===filter)
  const [dress,D]=useState(dresses[0]),[file,F]=useState(null),[url,U]=useState(''),[result,R]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[consent,C]=useState(false)
  const [engine,choose]=useState('fashn'),[available,availability]=useState(null)
  const local=engine==='klein'
@@ -35,14 +38,15 @@ export default function FittingRoom({items}){
   }catch{if(!job.signal.aborted)M('Could not connect. Check your connection and try again.')}
   finally{if(controller.current===job)B(false)}
  }
- if(!dress)return <main>No dresses available.</main>
+ if(!dress)return <main>No clothing available.</main>
  return <main className="studio"><h2>Virtual fitting room</h2>
  <section className="fitgrid"><div className="portrait">
  {url?<img src={result||url} alt={result?'Generated dress preview':'Your original photo'}/>:<Picture d={dress}/>}
  {busy&&<div role="status"><Icon name="star"/>Creating your look… {local?'Local CPU generation can take several minutes.':'Shared GPU queues can take a couple of minutes.'}</div>}
  </div><div>
- <strong>SELECT A DRESS</strong><h3>{dress.name}</h3>
- <div className="swatches">{dresses.map(d=><button key={d.sku} aria-label={d.name} aria-pressed={dress.sku===d.sku} disabled={busy} onClick={()=>{D(d);R('');M('')}}><Picture d={d}/></button>)}</div>
+ <label>Browse clothing<select disabled={busy} value={filter} onChange={e=>{const k=e.target.value;filterBy(k);D(dresses.find(d=>k==='All'||d.dept===k||d.type===k));R('');M('')}}>{['All','Women','Men','Kids','Dresses','Sarees'].map(k=><option key={k}>{k}</option>)}</select></label><h3>{dress.name}</h3>
+ <div className="swatches">{choices.map(d=><button key={d.sku} aria-label={d.name} aria-pressed={dress.sku===d.sku} disabled={busy} onClick={()=>{D(d);R('');M('')}}><Picture d={d}/></button>)}</div>
+ {dress.dept==='Kids'&&<p>Preview the style on an adult photo only. This cannot predict a child’s fit.</p>}
  <label>Try-on model
  <select disabled={busy} value={engine} onChange={e=>{clear();choose(e.target.value)}}>
  <option value="fashn">FASHN VTON 1.5 · Hugging Face</option>
@@ -62,6 +66,6 @@ export default function FittingRoom({items}){
  {file&&<button className="secondary" onClick={clear}>{busy?'Cancel and clear local photo':'Clear local images'}</button>}
  {result&&<a download="luma-look.jpg" className="secondary" href={result}>Download preview</a>}
  <p>AI may change details. Use the size chart to check fit. Clearing removes local previews only.</p>
- <a href={'/products/'+dress.sku}>View dress and sizes</a>
+ <a href={'/products/'+dress.sku}>View item and sizes</a>
  </div></section></main>
 }

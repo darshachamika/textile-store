@@ -1,3 +1,4 @@
+import {category} from '../../../lib/collections.mjs'
 import {klein,installed} from '../../../lib/klein.mjs'
 import {catalog} from '../../../lib/merchandise.mjs'
 import {cleanPhoto,generate,failure} from '../../../lib/fitting.mjs'
@@ -17,8 +18,8 @@ export async function POST(req){
  if(local&&localRunning)return error('The local model is processing another request.',429)
  const size=Number(req.headers.get('content-length'))
  if(!size||size>10*1024*1024)return error('Choose a photo under 10 MB.',413)
- const dress=catalog.find(d=>d.sku===req.nextUrl.searchParams.get('sku')&&d.dept==='Women'&&d.type==='Dresses')
- if(!dress)return error('Choose a supported dress.',400)
+ const dress=catalog.find(d=>d.sku===req.nextUrl.searchParams.get('sku')&&category(d))
+ if(!dress)return error('Choose a supported garment.',400)
  if(running>=2)return error('The fitting room is busy. Try again shortly.',429)
  if(local)localRunning=true
  running++
