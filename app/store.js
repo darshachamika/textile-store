@@ -30,7 +30,7 @@ export default function Store({section,items,sku,offer,live}){
  const props={section,cart,B,items,heart,wish,ready,offer,live}
  return <>
  <Header {...props}/><Offer offer={offer} section={section}/>
- {section==='My measurements'?<Measurements/>:section==='Virtual try-on'?<FittingRoom items={items}/>:["About Luma","Shipping","Returns & exchanges","Privacy","Terms","Size guide","Frequently asked questions","Contact","Admin","Admin inventory","Admin orders","Admin support"].includes(section)?<Service {...props}/>:['Login','Register'].includes(section)?<AuthPanel register={section==='Register'}/>:['My account','Address book'].includes(section)?<Account section={section}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History {...props}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
+ {section==='My measurements'?<Measurements/>:section==='Virtual try-on'?<FittingRoom items={items}/>:["About Luma","Shipping","Returns & exchanges","Privacy","Terms","Size guide","Frequently asked questions","Contact","Admin","Admin inventory","Admin orders","Admin support"].includes(section)?<Service {...props}/>:['Login','Register'].includes(section)?<AuthPanel register={section==='Register'}/>:['My account','Address book'].includes(section)?<Account {...props}/>:section==='Checkout'?<Checkout {...props}/>:['Orders','Track order','Order confirmation'].includes(section)?<History {...props}/>:section==='Product'?<Product {...props} d={items.find(d=>d.sku===sku)}/>:section==='Shopping bag'?<Basket {...props}/>:<Listing {...props}/>}
  <Footer/>
  </>
 }

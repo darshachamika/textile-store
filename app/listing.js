@@ -1,3 +1,4 @@
+import Campaign from './campaign'
 import {useState} from 'react'
 import {select,money} from '../lib/merchandise.mjs'
 import {Picture} from './picture'
@@ -8,7 +9,7 @@ export default function Listing({section,items,wish,heart}){
  const list=all.filter(d=>(!type||type===d.type)&&(!size||d.sizes.includes(size))&&[d.name,d.type,d.dept,d.color,d.sku].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
  if(sort)list.sort((a,b)=>(a.priceMinor-b.priceMinor)*Number(sort))
  return <>
- {home&&<section className="hero"><div><strong>THE COASTAL COLLECTION</strong><h1>Days in<br/><em>the sun</em></h1><a className="primary" href="/dresses">Shop dresses</a></div></section>}
+ {home&&<Campaign items={items}/>}
  <main><div className="line"><h2>{home?'The dress edit':section}</h2>{home?<a href="/shop">Shop all</a>:<span>{list.length} styles</span>}</div>
  {!home&&<section className="filters">
  <input aria-label="Search" placeholder="Search by name, colour or code" value={q} onChange={e=>Q(e.target.value)}/>

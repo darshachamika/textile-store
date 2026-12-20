@@ -1,0 +1,56 @@
+.mast{height:auto;min-height:88px;padding-inline:3%;background:#fffefa}
+.mast nav a{font-size:clamp(17px,1.09vw,21px);font-weight:600;white-space:nowrap}
+.mast nav{gap:clamp(16px,1.48vw,34px)}
+.mast .logo{font-size:44px}
+.mast .tools svg{width:26px;height:26px}
+.mast .tools a{display:grid;place-items:center}
+.ribbon{font-size:16px}
+@media(max-width:1450px) and (min-width:1121px){
+ .mast{flex-wrap:wrap;gap:0;padding-top:10px}
+ .mast nav{order:3;flex:0 0 100%;justify-content:space-between}
+ .mast nav a{padding:13px 0 17px}
+ .mast nav a:after{bottom:9px}
+}
+.campaign{position:relative;color:#fff9ee;transition:background .7s}
+.story{display:grid;grid-template-columns:36% 64%;animation:reveal .8s ease-out}
+.caption{align-self:center;padding:3vw 0 6vw 5vw}
+.caption b,.club b{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.caption h1{font-size:7.7vw;line-height:.87;margin:2vw 0 3vw;color:inherit}
+.caption a,.entry a{display:inline-flex;gap:26px;align-items:center;color:#17382f;background:#fffaf1;font-weight:650;padding:15px 22px;font-size:17px}
+.caption a:hover,.entry a:hover{background:#f3cf95;text-decoration:none}
+.spread{display:flex;height:40vw;overflow:hidden}
+.spread a{flex:1;display:flex;justify-content:center;overflow:hidden;min-width:0}
+.spread .picture{height:100%;width:auto;aspect-ratio:1;flex:none;transition:transform 1s}
+.spread a:hover .picture{transform:scale(1.04)}
+.reel{display:flex;position:absolute;bottom:2vw;left:5vw;gap:12px}
+.reel button{justify-content:center;width:44px;height:44px;color:inherit;border-bottom:2px solid #ffffff55;font-weight:600}
+.reel button[aria-pressed=true],.reel button:hover{border-color:#fff}
+.reel button:last-child{border:1px solid #ffffff88;border-radius:50%;margin-left:8px}
+.club{max-width:1420px;margin:36px auto;color:var(--pine);overflow-wrap:anywhere}
+.welcome,.studioCard{background:linear-gradient(90deg,#092e29f5,#113d37c9 43%,transparent),url(/coast.png) center 28%/cover;color:white;padding:clamp(26px,4vw,70px)}
+.welcome h2,.club h3{margin:16px 0;font-size:clamp(42px,4vw,72px)}
+.welcome p{font-size:18px}
+.monogram{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#ffedcc;color:#17382f;font:600 31px var(--display);margin-bottom:20px}
+.entry,.shortcuts,.clubBody{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin:22px 0}
+.entry{display:flex;flex-wrap:wrap}
+.shortcuts a,.clubBody form{border:1px solid #d8dcd3;background:#f7f6ee;padding:clamp(18px,2vw,36px);font-weight:650;font-size:19px;transition:background .25s}
+.shortcuts a:hover{background:#e2ede2;text-decoration:none}
+.shortcuts span{float:right}
+.shortcuts p,.clubBody form{font-size:16px;font-weight:450}
+.shortcuts p{margin:10px 0 0}
+.clubBody{grid-template-columns:1.4fr 1fr}
+.clubBody form{background:white;display:grid;gap:20px;min-width:0}
+.clubBody label,.clubBody input{display:block;width:100%;min-width:0}
+.clubBody input{padding:14px;margin-top:8px;border:1px solid #bbb}
+.clubBody h3{font-size:40px;margin:5px 0}
+.studioCard{display:flex;flex-direction:column;justify-content:end;min-height:280px;background:linear-gradient(transparent,#092e29ed),url(/coast.png) 85% center/cover}
+@keyframes reveal{from{opacity:.4;transform:translateY(5px)}}
+@media(max-width:1120px){.mast{min-height:70px}.caption{padding-left:4vw}.reel{left:4vw;gap:4px}.caption b{font-size:11px}.caption a{padding:12px}.shortcuts{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+ .mast .logo{font-size:29px}.mast .tools svg{width:22px;height:22px}.ribbon{font-size:13px}
+ .story,.clubBody{grid-template-columns:1fr}.spread{order:-1;height:61vw}
+ .caption{padding:26px 6% 75px}.caption h1{font-size:clamp(44px,10vw,74px);margin:14px 0 22px}.caption br{display:none}.caption em:before{content:' '}
+ .reel{left:6%;bottom:15px;gap:12px}.shortcuts{gap:8px}.shortcuts a{font-size:16px;padding:14px}.shortcuts span{display:none}
+ .welcome{background-position:70% center}.club{margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.story{animation:none}.spread .picture,.campaign{transition:none}}
