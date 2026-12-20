@@ -21,7 +21,7 @@ export default function Account({section}){
  {!auth&&<p><a href="/orders">My orders</a> · <a href="/wishlist">Wishlist</a> · <a href="/account/addresses">Address book</a></p>}
  {auth||profile?<form onSubmit={submit}>
  {(!auth||register)&&<label>Full name<input name="name" required maxLength={120} defaultValue={profile?.name}/></label>}
- {auth?<><label>Email<input type="email" name="email" required autoComplete="email"/></label><label>Password · 12 characters minimum<input type="password" required name="password" minLength={12} maxLength={128} autoComplete={register?'new-password':'current-password'}/></label></>:<><p>{profile.email}</p><label>Default delivery address<input name="address" defaultValue={profile.address} maxLength={300}/></label></>}
+ {auth?<><label>Email<input type="email" name="email" required autoComplete="email"/></label><label>Password · 12 characters minimum<input type="password" required name="password" minLength={12} maxLength={128} autoComplete={register?'new-password':'current-password'}/></label></>:<><p>{profile.email}</p><details><summary>Account ID</summary>{profile.id}</details><label>Default delivery address<input name="address" defaultValue={profile.address} maxLength={300}/></label></>}
  <button disabled={busy} className="primary">{auth?section:'Save profile'}</button>
  {auth?<a href={register?'/login':'/register'}>{register?'Already registered? Sign in':'Create an account'}</a>:<button type="button" onClick={async()=>{const r=await call('logout');if(r.error)M(r.error);else location.assign('/')}}>Sign out</button>}
  </form>:profile===null?<a className="primary" href="/login">Sign in or register</a>:<p>Loading profile…</p>}

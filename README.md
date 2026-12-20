@@ -1,32 +1,28 @@
-# Textile Store
+# LUMA | Sri Lankan department store
 
-A Sri Lankan dress store built with Next.js App Router and the MongoDB Node driver. Luma is a working name. The first milestone renders four sample dresses and LKR prices. With MongoDB configured, the catalog reads active products from the database on each request.
+Next.js App Router and MongoDB development store. The sample catalog has 22 products including nine dresses. The browser retains SKU-based wishlist and bag entries. Demo checkout uses server pricing. No card processor, real shipment, AI model or photo intake is enabled.
 
-[Project plan and database design](docs/PLAN.md)
+## Run
 
-## Run locally
+Use Node 24. Install with npm ci. Copy .env.example to .env.local only if the local file does not already exist. Set MONGODB_URI and MONGODB_DB to a development database. Keep secrets out of Git. Run npm run seed to insert missing products and ensure indexes for SKU, stock, orders and session expiry. Existing sample records are preserved. Start npm run dev and open http://localhost:3000.
 
-Use Node.js 24 and npm. From the repository root run:
+Without MongoDB the catalog uses built-in examples. Accounts, tickets and checkout require the server and database. Leave LUMA_PREVIEW unset for the full app. Run npm test and npm run build before release.
 
-    npm ci
-    npm run dev
+## Page map
 
-Open http://localhost:3000. Without MONGODB_URI the app uses the local sample catalog. No customer photos are collected.
+- Discovery includes /shop, /new-arrivals, /dresses, /women, /men, /kids, /accessories, /beauty and /search.
+- Each SKU gets /products/[sku]. Saved styles and checkout use /wishlist, /cart, /checkout and /order-confirmation.
+- Use /register, /login, /account and /account/addresses for account access and one default address. The wishlist and cart are local to this browser and shared on the device.
+- /orders and /tracking show demo orders for the current session or account. Guest orders stay with the guest session. Signing in switches to account history.
+- Help pages include /about, /contact, /faq, /size-guide, /shipping, /returns, /privacy and /terms.
+- Staff use /admin, /admin/inventory, /admin/orders and /admin/support. Register your own test account and copy its Account ID from /account. Set LUMA_ADMIN_ID in .env.local to that ID and restart Next.js. Leave unset to deny all staff access. Never assign access based on an unverified email.
 
-## Enable MongoDB
+## Test flow
 
-1. Copy .env.example to .env.local. Set MONGODB_URI to a local MongoDB or Atlas connection and choose a development database with MONGODB_DB. Keep the file private.
-2. Run npm run seed. This creates indexes and inserts missing sample products without replacing existing products. Use a development database only.
-3. Restart npm run dev. The page label changes from Sample catalog to Dress collection. Change a product price in MongoDB and refresh to verify. A connection failure surfaces an error instead of silently switching to sample data.
+1. Use a new development database. Check the size filter, save a dress, select a size and add two units. Reload to verify browser storage.
+2. Register with fictional details. Submit a demo checkout and compare totals with the bag and delivery quote. Address and phone inputs in checkout are for validation only.
+3. Verify another account cannot see the order. As staff, update a quantity to zero, reload its product page and check the disabled size. Unconfigured sizes default to available in this demo. Stock is checked but never reserved or deducted.
+4. Advance a demo order through packing, dispatch and delivery. As the buyer request a different size on /orders. Review the ticket in /admin/support. Closing a request does not ship inventory.
+5. Before production complete verification, recovery, abuse controls, stock reservations, payment reconciliation, carrier connections, retention policies, localization and operational testing. Do not use real customer records in this demo.
 
-Run npm test and npm run build before merging. Use npm start after building.
-
-## Scope
-
-AI try-on, authentication, inventory management, orders and payments are planned. This starter does not accept purchases. The generated product images, sizes and prices are examples.
-
-## Coastal storefront
-
-[Competitive review, interface and roadmap](docs/STOREFRONT.md)
-
-The demo includes search, filters, a local wishlist and bag, and simulated checkout. For a static sample-only build set LUMA_PREVIEW=1 before npm run build and serve out/. Leave it unset for a database-backed server. Use a fresh development database for the COAST collection to avoid mixing legacy DRESS samples. Virtual try-on is a roadmap feature.
+[System design](docs/PLAN.md) · [Competitive review](docs/STOREFRONT.md) · [Phase plans](docs/phases)

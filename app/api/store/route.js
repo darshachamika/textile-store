@@ -65,10 +65,63 @@ export async function POST(req){
    const rows=await db.collection('products').find({sku:{$in:catalog.map(d=>d.sku)}}).toArray()
    const products=catalog.map(d=>({...d,...rows.find(p=>p.sku===d.sku)}))
    const result=quote(products,b.cart,b.zone)
+   if(result){
+    const stock=await db.collection('inventory').find({sku:{$in:result.lines.map(l=>l.sku)}}).toArray()
+    if(result.lines.some(l=>stock.some(s=>s.sku===l.sku&&s.size===l.size&&s.available<l.qty)))return fail('Requested quantity exceeds available stock.')
+   }
    if(!result||result.total!==b.total)return fail('Check items and current prices. Refresh your shopping bag.')
    const reference='LU-'+randomBytes(6).toString('hex').toUpperCase()
    await orders.insertOne({_id:hash(buyer+requestId),owner:buyer,requestId,reference,demo:true,status:'Received',createdAt:new Date(),...result})
    return ok({reference})
+ }
+ const tickets=db.collection('supportTickets'),inventory=db.collection('inventory')
+ if(action==='support'||action==='exchange'){
+   const reference='TK-'+randomBytes(6).toString('hex')
+   let email=field('email'),topic=field('topic'),message=field('message',1000)
+   if(action==='exchange'){
+     if(!owner)return fail('Sign in or return to your order session.',403)
+     const order=await orders.findOne({owner,demo:true,reference:field('reference'),status:'Delivered'})
+     const line=order?.lines.find(l=>l.sku===field('sku')&&l.size===field('from'))
+     const size=field('size')
+     if(!line||line.size===size||!catalog.find(d=>d.sku===line.sku)?.sizes.includes(size))return fail('Choose a different available size.')
+     topic='Size exchange'
+     email=user?._id||'Guest'
+     message=[order.reference,line.sku,line.size,'to',size].join(' ')
+   }else if(!message||!/^\S+@\S+\.\S+$/.test(email))return fail('Enter a valid email and message.')
+   await tickets.insertOne({_id:action==='exchange'?hash(owner+field('reference')+field('sku')+field('from')):reference,reference,topic,email,message,createdAt:new Date(),closed:false})
+   return ok({reference})
+ }
+ if(!user||!process.env.LUMA_ADMIN_ID||user.id!==process.env.LUMA_ADMIN_ID)return fail('Staff access required.',403)
+ if(action==='dashboard'){
+  return ok({orders:await orders.find({demo:true},{projection:{_id:0,reference:1,status:1,lines:1}}).sort({createdAt:-1}).limit(100).toArray(),
+    tickets:await tickets.find({},{projection:{_id:0}}).sort({createdAt:-1}).limit(100).toArray(),
+    inventory:await inventory.find({},{projection:{_id:0,sku:1,size:1,version:1,available:1}}).limit(500).toArray()})
+ }
+ if(action==='editProduct'){
+  const sku=field('sku'),name=field('name'),priceMinor=Math.round(Number(field('price'))*100)
+  const original=catalog.find(p=>p.sku===sku)
+  if(!original||!name||!Number.isSafeInteger(priceMinor)||priceMinor<1)return fail('Enter a name and a positive price.')
+  const {name:oldName,priceMinor:oldPrice,...defaults}=original
+  await db.collection('products').updateOne({sku},{$set:{name,priceMinor,updatedBy:user.id,updatedAt:new Date()},$setOnInsert:defaults},{upsert:true})
+  return ok({})
+ }
+ if(action==='stock'){
+  const sku=field('sku'),size=field('size'),available=Number(field('available')),version=Number(field('version'))
+  if(!catalog.find(d=>d.sku===sku)?.sizes.includes(size)||!Number.isInteger(available)||available<0||available>9999||!Number.isInteger(version)||version<0)return fail('Check stock and size.')
+  const updated=await inventory.updateOne({sku,size,version:version||{$exists:false}},{$set:{available,updatedAt:new Date(),updatedBy:user.id},$inc:{version:1},$setOnInsert:{reserved:0}},{upsert:version===0})
+  if(!updated.matchedCount&&!updated.upsertedCount)return fail('Stock changed. Reload before editing.',409)
+  return ok({})
+ }
+ if(action==='advance'){
+  const status=field('status'),next=new Map([['Received','Packing'],['Packing','Dispatched'],['Dispatched','Delivered']]).get(status)
+  if(!next)return fail('Invalid transition')
+  const update=await orders.updateOne({demo:true,reference:field('reference'),status},{$set:{status:next}})
+  if(!update.matchedCount)return fail('Refresh orders to see the current status.')
+  return ok({})
+ }
+ if(action==='resolve'){
+  await tickets.updateOne({reference:field('reference')},{$set:{closed:true}})
+  return ok({})
  }
  return fail('Action unavailable',403)
  }catch(e){return fail(e.code===11000?'Already submitted. Check your account.':'Service unavailable. Please retry.',503)}
