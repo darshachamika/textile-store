@@ -31,3 +31,4 @@ Without MongoDB the catalog uses built-in examples. Accounts, tickets and checko
 ## Hugging Face quota
 
 The public FASHN Space limits anonymous ZeroGPU runs. A valid image can still fail after upload. For local development, sign in at https://huggingface.co/settings/tokens and create a read token. Set HF_TOKEN in .env.local, then restart npm run dev. Keep it server-only and out of commits, screenshots and chat. Never use a NEXT_PUBLIC_ prefix. The server uses the account quota for all previews. If that quota runs out, wait for the reset. Do not expose this demo publicly with a personal token.
+See [local Klein setup](docs/KLEIN.md) for the optional token-free model integration.
