@@ -1,3 +1,4 @@
+import FitMap from './fit-map'
 import {useEffect,useState} from 'react'
 import {call} from './customer'
 import {BodyFields} from './measurements'
@@ -11,7 +12,7 @@ function describe(row){
  return notes.join('. ')||'Within your preferred range'
 }
 
-export default function FitAdvice({chart,d,onSelect}){
+export default function FitAdvice({chart,d,onSelect,selected}){
  const [body,setBody]=useState(null)
  const [manual,setManual]=useState(false)
  const [editing,edit]=useState(false)
@@ -34,6 +35,7 @@ export default function FitAdvice({chart,d,onSelect}){
    <p>{manual?'One-time measurements':'Saved measurements'} · {body.fit} fit · {chart.stretch.toLowerCase()} stretch</p>
    {best?<p>Extra room at the bust {best.room.bust} cm, waist {best.room.waist} cm and hips {best.room.hips} cm.</p>:
     <p>No size meets all three measurements for your preference. Check the chart before choosing.</p>}
+   <FitMap match={match} selected={selected}/>
    {best&&!best.available&&<p>{best.size} is sold out. {available?'The nearest available match is '+available.size+'.':'No other available size meets your preference.'}</p>}
    {available&&<button className="secondary" onClick={()=>onSelect(available.size)}>Select size {available.size}</button>}
    <details><summary>Compare sizes</summary>
