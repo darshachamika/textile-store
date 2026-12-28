@@ -46,7 +46,7 @@ The try-on provider generates an image. The sizing rules use profile measurement
 
 ## Run locally
 
-Next.js App Router, MongoDB and a 69-item catalog. All 66 clothing styles support virtual try-on using adult photographs. The site uses local fonts and includes a skippable three-second introduction and the LUMA10 merchandise offer.
+Next.js App Router, MongoDB and a 89-item catalog. All 86 clothing styles support virtual try-on using adult photographs. The site uses local fonts and includes a skippable three-second introduction and the LUMA10 merchandise offer.
 
 ### Start the store
 
