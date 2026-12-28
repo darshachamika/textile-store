@@ -1,10 +1,63 @@
-# LUMA | Sri Lankan department store
+<div align="center">
+
+<img src="docs/readme-mark.svg" width="112" alt="LUMA icon" />
+
+# LUMA
+
+### How will it look? Which size should I choose?
+
+A Sri Lankan fashion storefront that lets shoppers preview an outfit on their own photo and check a size recommendation before checkout.
+
+<img alt="Next.js" src="https://img.shields.io/badge/Next.js-9333ea?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=white" />
+<img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-24334B?style=for-the-badge&amp;logo=mongodb&amp;logoColor=white" />
+<img alt="FASHN" src="https://img.shields.io/badge/FASHN-3949AB?style=for-the-badge&amp;logo=fashn&amp;logoColor=white" />
+<img alt="Azure" src="https://img.shields.io/badge/Azure-6D28D9?style=for-the-badge&amp;logo=microsoftazure&amp;logoColor=white" />
+
+[Visit site](https://lumastore.tech/) · [Walkthrough](#walkthrough) · [Architecture](#architecture) · [Run locally](#run-locally) · [Report an issue](https://github.com/darshachamika/textile-store/issues)
+
+</div>
+
+---
+
+## Walkthrough
+
+### One dress, two different questions
+
+A generated image can show the colour and silhouette of a dress. Choosing a size requires different evidence, so LUMA handles the two questions separately.
+
+1. Choose a supported garment and use an adult photo for a visual preview.
+2. Compare a sizing profile with the garment’s size chart. The preview cannot establish fit.
+3. Save the style or add it to the cart and follow a demo order.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Product page"] --> B["Try-on request"]
+    A["Product page"] --> C["Size recommendation"]
+    B["Try-on request"] --> D["FASHN or local Klein"]
+    E["Size profile"] --> C["Size recommendation"]
+    F["Garment chart"] --> C["Size recommendation"]
+    A["Product page"] --> G["Cart and checkout"]
+    G["Cart and checkout"] --> H["Order record"]
+```
+
+The try-on provider generates an image. The sizing rules use profile measurements and chart data.
+
+## Run locally
 
 Next.js App Router, MongoDB and a 49-item catalog. All 46 clothing styles support virtual try-on using adult photographs. The site uses local fonts and includes a skippable three-second introduction and the LUMA10 merchandise offer.
 
-## Start
+### Start the store
 
-Use Node.js 24. Run npm ci. Copy .env.example to .env.local only when no local configuration exists. Set MONGODB_URI and MONGODB_DB. Use npm run seed for initial catalog records and indexes. Start npm run dev at http://localhost:3000. Run npm test and npm run build before deployment.
+Use Node.js 24 and a development MongoDB database. Run `npm ci`. Copy `.env.example` to `.env.local` only if you have no local configuration. Set `MONGODB_URI` and `MONGODB_DB`, then run the following for a new catalogue.
+
+```sh
+npm run seed
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Before deployment, run `npm run lint` and `npm run build`.
 
 [Launch checklist and checkout controls](docs/LAUNCH.md) · [Sizing](docs/SIZING.md) · [Local model](docs/KLEIN.md)
 
