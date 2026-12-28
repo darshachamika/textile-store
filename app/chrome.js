@@ -16,10 +16,13 @@ export function Header({section,cart,wish}){
  const menu=useRef(null)
  const links=groups[0][1].map(([title,path])=><a key={path} href={'/'+path} aria-current={(title===section||path==='shop'&&section==='Shop all')?'page':undefined}>{title}</a>)
  return <>
- <div className="ribbon"><a href="/try-on"><Icon name="star"/>Try your favourite styles · Virtual try-on</a></div>
  <header className="mast">
  <button className="menuKey" aria-label="Open shop menu" onClick={()=>menu.current.showModal()}><svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6"><path d="M2 6H22M2 12H22M2 18H17"/></svg></button>
- <a href="/" className="logo">LUMA</a><nav aria-label="Departments">{links}</nav>
+ <a href="/" className="logo"><Sun/>LUMA</a>
+ <nav aria-label="Departments">
+ {['new-arrivals','women','men','kids','try-on'].map((path,i)=>
+ <a key={path} href={'/'+path} aria-current={section===['New arrivals','Women','Men','Kids','Virtual try-on'][i]?'page':undefined}>{['New In','Women','Men','Kids','AI Try-On'][i]}</a>)}
+ </nav>
  <div className="tools"><a href="/search" aria-label="Search"><Icon name="search"/></a><a href="/account" aria-label="My account" className="profileLink"><Icon name="user"/></a><a aria-label="Wishlist" href="/wishlist"><Icon name="heart" on={wish.length>0}/></a><a aria-label="Shopping bag" href="/cart"><Icon name="bag"/><small>{cart.reduce((n,l)=>n+l.qty,0)}</small></a></div>
  </header>
  <dialog ref={menu} className="mobileMenu" aria-label="Shop menu"><div className="line"><span className="logo">LUMA</span><button aria-label="Close menu" onClick={()=>menu.current.close()}><Icon name="close"/></button></div>

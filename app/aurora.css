@@ -1,0 +1,87 @@
+:root{--pine:#390951;--honey:#e7caff;--cream:#fcf9ff;--iris:#672391}
+body{background:linear-gradient(160deg,#f1e6fc,white 420px) no-repeat,#fff;color:#270d36}
+:focus-visible{outline:3px solid #9855cd;outline-offset:4px}
+a:hover,button:hover{color:var(--iris)}
+.mast{margin:12px 2%;top:10px;border:1px solid #ffffffed;border-radius:18px;background:#ffffffaf;backdrop-filter:blur(22px) saturate(140%);box-shadow:0 6px 28px #4111640d;min-height:60px;height:auto;flex-wrap:nowrap;padding:0 2%;gap:16px}
+.mast .menuKey{display:flex;align-items:center;justify-content:center;min-height:44px;width:32px;flex-shrink:0}
+.mast .logo{display:flex;align-items:center;gap:12px;font-size:clamp(25px,2.6vw,44px);margin-right:auto}
+.mast .logo .sun{width:42px;height:32px;color:inherit}
+.mast nav{display:flex;flex:1;order:0;gap:clamp(18px,3vw,60px);justify-content:center}
+.mast nav a{padding:18px 0;font:600 clamp(18px,1.55vw,26px)/1.1 var(--display)}
+.mast nav a:after{bottom:10px;background:var(--iris)}
+.mast .tools a{min-width:30px}
+.mobileMenu{border:none;box-shadow:0 0 60px #26053333}
+.mobileMenu::backdrop{background:#21043360;backdrop-filter:blur(5px)}
+.island{position:relative;isolation:isolate;display:flex;align-items:center;min-height:34vw;color:#340546;background:#ecdafb;overflow:hidden}
+.island>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% top;z-index:-2}
+.islandCopy{margin:3vw 5%}
+.island strong{font-size:clamp(12px,1.3vw,24px);text-transform:uppercase;letter-spacing:.31em}
+.island h1{font:500 7.75vw/.84 var(--display);letter-spacing:-.052em;margin:1.65vw 0 3vw}
+.island h1 em{font-weight:500}
+.islandActions{display:flex;gap:1.25vw}
+.islandActions a{display:inline-flex;align-items:center;justify-content:center;padding:.8em 1.5em;gap:.45em;border:1px solid var(--pine);border-radius:9px;font-size:clamp(14px,1.19vw,24px);font-weight:550;background:#ffffff50;transition:transform .25s,box-shadow .25s}
+.islandActions svg{width:1.2em;height:1.2em}
+.islandActions a:first-child{background:var(--pine);color:white}
+.islandActions a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 22px #58218033}
+.collection{padding:0 2.6% 0}
+.collection>.line{padding:clamp(20px,2vw,42px) 0;gap:12px}
+.collection>.line h2{margin:0;line-height:1;font-weight:600;color:var(--pine)}
+.collection>.line a{white-space:nowrap;font-weight:550;color:var(--pine)}
+.collection .grid{gap:2vw 1.4vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+.collection .card span{font:650 clamp(20px,1.65vw,32px)/1.1 var(--display);margin:13px 0 5px;color:var(--pine)}
+.collection .card{color:#604d69}
+.collection article>a+button{color:var(--pine);padding:10px;background:#fffc;backdrop-filter:blur(9px)}
+.collection article>button[aria-pressed=true]{color:#97166c}
+.collection .campaign{margin:4vw -2.6vw 0}
+.caption h2{font-size:7.7vw;line-height:.87;margin:2vw 0 3vw;color:inherit}
+.coastal,.intro{background:radial-gradient(ellipse at 70% 0%,#713596,transparent 72%),#220631;color:white}
+.coastal .signature p{color:#ecdafa}
+.intro:hover{color:white}
+.primary:not(:disabled):hover{background:var(--iris);color:white}
+.primary,.secondary,.outline{border-radius:9px}
+.filters :is(input,select){background:#fcf9ff;border:1px solid #e5d6ee;border-radius:8px}
+.perk,.shortcuts a,.clubBody form{background:#faf6ff;border-color:#eadbf4}
+.shortcuts a:hover{background:#f0e2ff}
+@media(max-width:960px){
+ .mast nav{display:none}
+ .island{min-height:390px}
+ .island h1{font-size:9vw}
+ .islandActions a{padding:14px}
+ .collection .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .island+.collection>.grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .mast{gap:8px;margin:8px 2%;top:6px;padding:0 4% 0 2%;min-height:54px}
+ .mast .tools{gap:6px}
+ .mast .tools svg{width:20px;height:20px}
+ .mast .logo{gap:5px;font-size:23px;letter-spacing:.13em}
+ .mast .logo .sun{width:27px}
+ .island{align-items:end;min-height:clamp(510px,109vw,670px)}
+ .island>img{height:76%;object-position:76% top}
+ .island:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 33%,#eee1ff44 44%,#eee1ff 75%,#fbf7ff)}
+ .islandCopy{margin:0 auto 24px;width:92%}
+ .island strong{display:inline-block;background:#fff9;padding:6px 10px;border-radius:5px;font-size:10px}
+ .island h1{font-size:clamp(54px,14vw,84px);margin:12px 0 22px;text-shadow:0 0 20px #fff}
+ .islandActions{gap:8px}
+ .islandActions a{flex:1;padding:14px 2px;font-size:clamp(13px,3.45vw,16px)}
+ .collection{padding:0 4%}
+ .collection>.line a{font-size:14px}
+ .collection .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .collection article>a+button{top:6px;right:6px}
+ .collection article>a+button svg{width:19px;height:19px}
+ .collection .campaign{margin:30px -4vw 0}
+ .caption h2{font-size:44px;margin:14px 0 22px}
+ .caption h2 br{display:none}
+ .caption h2 em:before{content:' '}
+}
+@media(max-width:480px){.mast .tools .profileLink{display:none}}
+@media(max-width:360px){.mast .logo .sun{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .islandCopy{animation:rise .75s ease-out both}
+ .coastal{background-size:160% 140%;animation:silk 14s ease-in-out alternate infinite}
+ @keyframes silk{to{background-position:100% 35%}}
+}
+@media(prefers-reduced-motion:reduce){.grid article{animation:none}.card .picture,.islandActions a{transition:none}}
+.mast .tools{flex-shrink:0}
+@media(min-width:961px) and (max-width:1150px){.mast nav{gap:16px}.mast .tools{gap:10px}}
+@media(max-width:760px){.mast .logo{font-size:22px}.mast .tools{gap:5px}.mast .tools a{min-width:29px}}

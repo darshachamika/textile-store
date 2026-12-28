@@ -24,7 +24,7 @@ export default function Campaign({items}){
  const s=slides[index%count]
  return <section className="campaign" aria-label="Featured collections" aria-roledescription="carousel" style={{background:s.color}}>
  <div className="story" key={s.title}>
- <div className="caption"><b>{s.label}</b><h1>{s.line}<br/><em>{s.accent}</em></h1>
+ <div className="caption"><b>{s.label}</b><h2>{s.line}<br/><em>{s.accent}</em></h2>
  <a href={'/'+s.title.toLowerCase()}>Shop {s.title.toLowerCase()} <span>↗</span></a></div>
  <div className="spread">{s.photos.map(d=><a key={d.sku} href={'/products/'+d.sku}><Picture d={d}/></a>)}</div>
  </div>
