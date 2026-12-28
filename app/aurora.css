@@ -32,7 +32,7 @@ a:hover,button:hover{color:var(--iris)}
 .collection .card{color:#604d69}
 .collection article>a+button{color:var(--pine);padding:10px;background:#fffc;backdrop-filter:blur(9px)}
 .collection article>button[aria-pressed=true]{color:#97166c}
-.collection .campaign{margin:4vw -2.6vw 0}
+.collection .campaign{margin:4vw -2.74% 0}
 .caption h2{font-size:7.7vw;line-height:.87;margin:2vw 0 3vw;color:inherit}
 .coastal,.intro{background:radial-gradient(ellipse at 70% 0%,#713596,transparent 72%),#220631;color:white}
 .coastal .signature p{color:#ecdafa}
@@ -69,7 +69,7 @@ a:hover,button:hover{color:var(--iris)}
  .collection .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
  .collection article>a+button{top:6px;right:6px}
  .collection article>a+button svg{width:19px;height:19px}
- .collection .campaign{margin:30px -4vw 0}
+ .collection .campaign{margin:30px -4.34% 0}
  .caption h2{font-size:44px;margin:14px 0 22px}
  .caption h2 br{display:none}
  .caption h2 em:before{content:' '}
